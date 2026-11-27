@@ -1,12 +1,12 @@
 
 from dataclasses import replace
 
-from config import (
+from casgs_rv.core.config import (
     BENCHMARK_SEEDS,
     BENCHMARK_DURATION_S
 )
 
-from disturbances import (
+from casgs_rv.plant.disturbances import (
     DisturbanceScenario,
     get_scenarios
 )

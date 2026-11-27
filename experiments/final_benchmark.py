@@ -6,7 +6,7 @@ from time import perf_counter
 import numpy as np
 import pandas as pd
 
-from config import (
+from casgs_rv.core.config import (
     KP_BASE,
     KI_BASE,
     STARTUP_KP,
@@ -23,31 +23,31 @@ from config import (
     GAIN_MATCH_TOL
 )
 
-from disturbances import (
+from casgs_rv.plant.disturbances import (
     DisturbanceScenario,
     get_scenarios
 )
 
-from baseline_controllers import (
+from casgs_rv.control.baseline_controllers import (
     GainScheduledPI,
     get_pso_gains
 )
 
-from candidate_selection import (
+from casgs_rv.ai.candidate_selection import (
     scenario_features
 )
 
-from autonomous_approval import (
+from casgs_rv.pipeline.autonomous_approval import (
     AutonomousApprovalPipeline
 )
 
-from simulation import simulate
+from casgs_rv.simulation.simulation import simulate
 
-from protected_simulation import (
+from casgs_rv.simulation.protected_simulation import (
     simulate_protected
 )
 
-from metrics import evaluate
+from casgs_rv.evaluation.metrics import evaluate
 
 
 METHODS = [

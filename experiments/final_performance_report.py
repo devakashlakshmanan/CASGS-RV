@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from config import (
+from casgs_rv.core.config import (
     ABLATION_OUTPUT_DIR,
     FINAL_REPORT_OUTPUT_DIR,
     FINAL_BENCHMARK_OUTPUT_DIR,

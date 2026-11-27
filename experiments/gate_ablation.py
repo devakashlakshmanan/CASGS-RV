@@ -5,7 +5,7 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-from config import (
+from casgs_rv.core.config import (
     STARTUP_KP,
     STARTUP_KI,
     DT,
@@ -18,35 +18,35 @@ from config import (
     ABLATION_MIN_IMPROVEMENT_PCT
 )
 
-from gp_model import GPCostModel
+from casgs_rv.ai.gp_model import GPCostModel
 
-from gate1 import (
+from casgs_rv.verification.gate1 import (
     SafeGainGate,
     Gate1Result
 )
 
-from gate2 import (
+from casgs_rv.verification.gate2 import (
     CertaintyGate,
     Gate2Result
 )
 
-from gate3 import (
+from casgs_rv.verification.gate3 import (
     ReplayVerificationGate
 )
 
-from sensor_health import SensorStatus
+from casgs_rv.estimation.sensor_health import SensorStatus
 
-from candidate_selection import (
+from casgs_rv.ai.candidate_selection import (
     scenario_features
 )
 
-from event_recorder import record_event
+from casgs_rv.estimation.event_recorder import record_event
 
-from simulation import simulate
+from casgs_rv.simulation.simulation import simulate
 
-from metrics import evaluate
+from casgs_rv.evaluation.metrics import evaluate
 
-from final_benchmark import (
+from experiments.final_benchmark import (
     get_final_scenarios
 )
 
