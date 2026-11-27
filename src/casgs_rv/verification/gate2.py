@@ -8,14 +8,14 @@ import time
 import numpy as np
 import pandas as pd
 
-from config import (
+from casgs_rv.core.config import (
     GATE2_CERTAINTY_THRESHOLD,
     GP_UNCERTAINTY_REFERENCE,
     REGION_DISTANCE_REFERENCE,
     GATE2_LOG_PATH
 )
 
-from sensor_health import (
+from casgs_rv.estimation.sensor_health import (
     SensorHealthMonitor
 )
 

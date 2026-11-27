@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from config import (
+from casgs_rv.core.config import (
     KP_MIN,
     KP_MAX,
     KI_MIN,
@@ -16,15 +16,15 @@ from config import (
     GAIN_UPDATE_INTERVAL_S
 )
 
-from disturbances import get_scenarios
+from casgs_rv.plant.disturbances import get_scenarios
 
-from safe_region import (
+from casgs_rv.verification.safe_region import (
     generate_baseline_reference,
     evaluate_gain_pair
 )
 
-from controller import PIController
-from gain_deployment import GainDeploymentManager
+from casgs_rv.control.controller import PIController
+from casgs_rv.deployment.gain_deployment import GainDeploymentManager
 
 
 # ==========================================

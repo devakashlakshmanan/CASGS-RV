@@ -8,7 +8,7 @@ import time
 import numpy as np
 import pandas as pd
 
-from config import (
+from casgs_rv.core.config import (
     KP_MIN,
     KP_MAX,
     KI_MIN,
@@ -25,11 +25,11 @@ from config import (
     GATE3_LOG_PATH
 )
 
-from simulation import simulate
+from casgs_rv.simulation.simulation import simulate
 
-from metrics import evaluate
+from casgs_rv.evaluation.metrics import evaluate
 
-from cost_function import calculate_cost
+from casgs_rv.evaluation.cost_function import calculate_cost
 
 
 @dataclass

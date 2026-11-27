@@ -7,7 +7,7 @@ import time
 import numpy as np
 import pandas as pd
 
-from config import (
+from casgs_rv.core.config import (
     KP_MIN,
     KP_MAX,
     KI_MIN,

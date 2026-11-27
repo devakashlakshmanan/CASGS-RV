@@ -4,7 +4,7 @@ import pandas as pd
 
 from scipy.stats import qmc
 
-from config import (
+from casgs_rv.core.config import (
     KP_MIN,
     KP_MAX,
     KI_MIN,
