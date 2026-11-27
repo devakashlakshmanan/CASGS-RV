@@ -44,33 +44,43 @@ See [`docs/SYSTEM_ARCHITECTURE.md`](docs/SYSTEM_ARCHITECTURE.md) and [`docs/ALGO
 
 ## 7. Project Directory Structure
 ```text
-CASGS-RV POC/
+CASGS-RV/
 ├── app.py                      # Streamlit dashboard entry point
-├── config.py                   # Authoritative system parameters & thresholds
-├── dashboard_utils.py          # Simulation runner & CSV loader for dashboard
+├── pyproject.toml              # PEP 621 package configuration (src/ layout)
 ├── requirements.txt            # Pinned application dependencies
 ├── requirements-lock.txt       # Full tested environment lockfile
-├── setup_environment.bat       # Windows environment setup launcher
-├── launch_dashboard.bat        # Windows dashboard launcher
-├── run_validation.bat          # Windows validation launcher
-├── run_final_validation.py     # Consolidated Step 15 validation runner
-├── ui/                         # Modular frontend (components, charts, navigation, views/)
-├── assets/styles.css           # Light industrial CSS design system
-├── .streamlit/config.toml      # Default light theme configuration
+├── src/casgs_rv/               # Core Python package
+│   ├── core/                   # Authoritative system config & thresholds
+│   ├── plant/                  # EV charger DC-link plant & disturbances
+│   ├── control/                # Deterministic & baseline PI controllers
+│   ├── ai/                     # GP surrogate model & candidate selection
+│   ├── verification/           # Safe region & Gate 1–3 verification
+│   ├── estimation/             # RLS capacitance ID, IV, sensor health & events
+│   ├── deployment/             # Rate-limited bumpless gain deployment
+│   ├── safety/                 # Runtime safety monitoring & protection
+│   ├── simulation/             # Closed-loop & protected simulation engines
+│   ├── evaluation/             # Cost function, metrics & performance eval
+│   ├── pipeline/               # Autonomous approval & E2E orchestration
+│   └── dashboard/              # Streamlit views, components, charts & utils
+├── experiments/                # Benchmark, ablation & report generators
+├── tests/                      # Unit & legacy module test scripts
+├── validation/                 # Step 15 regression, safety & dashboard suites
+├── final_validation/           # Generated validation reports, manifests & metrics
+├── scripts/                    # Windows launchers, freeze & validation runners
 ├── models/                     # Trained GP models & PSO baseline gains
 ├── results/refined/            # Recorded benchmark, ablation & report datasets
-├── validation/                 # Step 15 regression, safety & dashboard test suites
-├── final_validation/           # Generated validation reports, manifests & metrics
+├── assets/styles.css           # Light industrial CSS design system
+├── .streamlit/config.toml      # Default light theme configuration
+├── .github/workflows/          # GitHub Actions CI validation workflow
 ├── docs/                       # Architecture, algorithm, user & roadmap docs
-├── demo/                       # Jury demonstration scripts, scenarios & Q&A
-└── *.py                        # Core plant, controller, gates, RLS & benchmark modules
+└── demo/                       # Jury demonstration scripts, scenarios & Q&A
 ```
 
 ## 8. Installation & Execution Instructions (Windows)
 
 ### Quick Setup & Launch
-1. Double-click or run `setup_environment.bat` to create `.venv` and install pinned dependencies.
-2. Run `launch_dashboard.bat` (or `.venv\Scripts\python.exe -m streamlit run app.py`) to start the dashboard at `http://localhost:8501`.
+1. Run `scripts\setup_environment.bat` to create `.venv` and install pinned dependencies.
+2. Run `scripts\launch_dashboard.bat` (or `.venv\Scripts\python.exe -m streamlit run app.py`) to start the dashboard at `http://localhost:8501`.
 
 ### Manual Setup
 ```cmd
@@ -82,8 +92,8 @@ python -m streamlit run app.py
 ```
 
 ### Running Simulations & Validation
-- **Quick Validation:** `run_validation.bat --quick` (or `python run_final_validation.py --quick`)
-- **Full Validation:** `run_validation.bat --full` (or `python run_final_validation.py --full`)
+- **Quick Validation:** `scripts\run_validation.bat --quick` (or `python scripts\run_final_validation.py --quick`)
+- **Full Validation:** `scripts\run_validation.bat --full` (or `python scripts\run_final_validation.py --full`)
 
 ## 9. Experimental Validation Summary (Verified)
 - **Comparative Benchmark (`216` runs):** 6 controllers × 36 scenarios (`12` scenarios × `3` seeds). CASGS-RV achieved a **91.67% safe-run rate (33/36)**, **9.62% paired IAE improvement** over Verified Startup PI across completed pairs (`32.1%` in deployed runs), **76.58% fewer constraint violations**, and **50.60% lower worst voltage deviation** than Unfiltered GP.
