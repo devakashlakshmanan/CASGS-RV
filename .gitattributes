@@ -1,0 +1,10 @@
+# Normalize line endings across platforms
+* text=auto eol=lf
+
+# Windows batch launchers require CRLF
+*.bat text eol=crlf
+
+# Binary files
+*.joblib binary
+*.png binary
+*.zip binary
