@@ -1,7 +1,7 @@
 
 import numpy as np
 
-from config import (
+from casgs_rv.core.config import (
     V_REF,
     I_MAX,
     DT,
@@ -13,15 +13,15 @@ from config import (
     REFINED_SAFE_GAIN_PATH
 )
 
-from plant import EVChargerPlant
+from casgs_rv.plant.plant import EVChargerPlant
 
-from controller import PIController
+from casgs_rv.control.controller import PIController
 
-from gain_deployment import (
+from casgs_rv.deployment.gain_deployment import (
     GainDeploymentManager
 )
 
-from runtime_monitor import (
+from casgs_rv.safety.runtime_monitor import (
     RuntimeSafetyMonitor
 )
 

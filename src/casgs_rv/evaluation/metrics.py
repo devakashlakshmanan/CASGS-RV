@@ -3,7 +3,7 @@ import numpy as np
 
 from scipy.integrate import trapezoid
 
-from config import (
+from casgs_rv.core.config import (
     V_REF,
     V_MIN,
     V_MAX,

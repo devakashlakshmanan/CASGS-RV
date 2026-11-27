@@ -1,7 +1,7 @@
 
 import numpy as np
 
-from config import (
+from casgs_rv.core.config import (
     I_MAX,
     W_IAE,
     W_SETTLING,

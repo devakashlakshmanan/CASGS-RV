@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from config import (
+from casgs_rv.core.config import (
     STARTUP_KP,
     STARTUP_KI,
     REFINED_SAFE_GAIN_PATH,
@@ -19,11 +19,11 @@ from config import (
     E2E_GRID_SAG_TIME_S
 )
 
-from protected_simulation import (
+from casgs_rv.simulation.protected_simulation import (
     simulate_protected
 )
 
-from metrics import evaluate
+from casgs_rv.evaluation.metrics import evaluate
 
 
 def prepare_test_scenario(

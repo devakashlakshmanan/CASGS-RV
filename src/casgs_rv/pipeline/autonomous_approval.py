@@ -4,7 +4,7 @@ from time import perf_counter
 
 import numpy as np
 
-from config import (
+from casgs_rv.core.config import (
     STARTUP_KP,
     STARTUP_KI,
     REFINED_SAFE_GAIN_PATH,
@@ -18,36 +18,36 @@ from config import (
     DT
 )
 
-from simulation import simulate
+from casgs_rv.simulation.simulation import simulate
 
-from gp_model import GPCostModel
+from casgs_rv.ai.gp_model import GPCostModel
 
-from candidate_selection import (
+from casgs_rv.ai.candidate_selection import (
     recommend_candidates,
     scenario_features
 )
 
-from noise_robust_rls import (
+from casgs_rv.estimation.noise_robust_rls import (
     estimate_from_measurements
 )
 
-from independent_validation import (
+from casgs_rv.estimation.independent_validation import (
     validate_capacitance
 )
 
-from event_recorder import record_event
+from casgs_rv.estimation.event_recorder import record_event
 
-from sensor_health import SensorStatus
+from casgs_rv.estimation.sensor_health import SensorStatus
 
-from gate1 import SafeGainGate
+from casgs_rv.verification.gate1 import SafeGainGate
 
-from gate2 import CertaintyGate
+from casgs_rv.verification.gate2 import CertaintyGate
 
-from gate3 import ReplayVerificationGate
+from casgs_rv.verification.gate3 import ReplayVerificationGate
 
-from controller import PIController
+from casgs_rv.control.controller import PIController
 
-from gain_deployment import GainDeploymentManager
+from casgs_rv.deployment.gain_deployment import GainDeploymentManager
 
 
 class AutonomousApprovalPipeline:

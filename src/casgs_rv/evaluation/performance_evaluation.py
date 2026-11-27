@@ -5,26 +5,26 @@ from time import perf_counter
 import numpy as np
 import pandas as pd
 
-from config import (
+from casgs_rv.core.config import (
     KP_BASE,
     KI_BASE,
     BENCHMARK_DEPLOYMENT_TIME_S
 )
 
-from simulation import simulate
-from protected_simulation import simulate_protected
-from metrics import evaluate
+from casgs_rv.simulation.simulation import simulate
+from casgs_rv.simulation.protected_simulation import simulate_protected
+from casgs_rv.evaluation.metrics import evaluate
 
-from gate3 import Gate3Result
+from casgs_rv.verification.gate3 import Gate3Result
 
-from baseline_controllers import (
+from casgs_rv.control.baseline_controllers import (
     manual_pi,
     GainScheduledPI,
     get_pso_gains,
     UnfilteredGP
 )
 
-from benchmark_scenarios import (
+from experiments.benchmark_scenarios import (
     get_benchmark_scenarios
 )
 
