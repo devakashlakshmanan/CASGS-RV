@@ -6,15 +6,15 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from gp_model import GPCostModel
+from casgs_rv.ai.gp_model import GPCostModel
 
-from candidate_selection import (
+from casgs_rv.ai.candidate_selection import (
     recommend_candidates
 )
 
-from disturbances import get_scenarios
+from casgs_rv.plant.disturbances import get_scenarios
 
-from config import GP_MODEL_PATH
+from casgs_rv.core.config import GP_MODEL_PATH
 
 
 def main():

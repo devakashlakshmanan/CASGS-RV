@@ -1,9 +1,9 @@
 """Step 15.3 Regression Tests: Runtime Safety Monitoring & Protection."""
 import numpy as np
-from config import STARTUP_KP, STARTUP_KI, V_REF, V_TRIP_MAX, DT
-from controller import PIController
-from gain_deployment import GainDeploymentManager
-from runtime_monitor import RuntimeSafetyMonitor
+from casgs_rv.core.config import STARTUP_KP, STARTUP_KI, V_REF, V_TRIP_MAX, DT
+from casgs_rv.control.controller import PIController
+from casgs_rv.deployment.gain_deployment import GainDeploymentManager
+from casgs_rv.safety.runtime_monitor import RuntimeSafetyMonitor
 from validation.test_utils import run_test_case
 
 

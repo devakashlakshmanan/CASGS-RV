@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from config import (
+from casgs_rv.core.config import (
     V_REF,
     V_MIN,
     V_MAX,
@@ -19,34 +19,34 @@ from config import (
     REPLAY_MIN_IMPROVEMENT_PCT
 )
 
-from disturbances import (
+from casgs_rv.plant.disturbances import (
     DisturbanceScenario,
     get_scenarios
 )
 
-from simulation import simulate
+from casgs_rv.simulation.simulation import simulate
 
-from rls_estimator import CapacitanceRLS
+from casgs_rv.estimation.rls_estimator import CapacitanceRLS
 
-from event_recorder import record_event
+from casgs_rv.estimation.event_recorder import record_event
 
-from gate1 import SafeGainGate
+from casgs_rv.verification.gate1 import SafeGainGate
 
-from gate2 import (
+from casgs_rv.verification.gate2 import (
     CertaintyGate,
     Gate2Result
 )
 
-from sensor_health import SensorStatus
+from casgs_rv.estimation.sensor_health import SensorStatus
 
-from gp_model import GPCostModel
+from casgs_rv.ai.gp_model import GPCostModel
 
-from candidate_selection import (
+from casgs_rv.ai.candidate_selection import (
     recommend_candidates,
     scenario_features
 )
 
-from gate3 import (
+from casgs_rv.verification.gate3 import (
     ReplayVerificationGate,
     log_gate3_decision
 )

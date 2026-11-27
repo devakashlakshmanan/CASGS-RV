@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from config import (
+from casgs_rv.core.config import (
     KP_MIN,
     KP_MAX,
     KI_MIN,
@@ -17,13 +17,13 @@ from config import (
     N_GAIN_SAMPLES
 )
 
-from disturbances import get_scenarios
+from casgs_rv.plant.disturbances import get_scenarios
 
-from gain_sampling import (
+from casgs_rv.verification.gain_sampling import (
     generate_gain_samples
 )
 
-from safe_region import (
+from casgs_rv.verification.safe_region import (
     construct_safe_region
 )
 

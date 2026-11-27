@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from config import (
+from casgs_rv.core.config import (
     V_REF,
     V_MIN,
     V_MAX,
@@ -18,28 +18,28 @@ from config import (
     DT
 )
 
-from controller import PIController
+from casgs_rv.control.controller import PIController
 
-from gain_deployment import (
+from casgs_rv.deployment.gain_deployment import (
     GainDeploymentManager
 )
 
-from runtime_monitor import (
+from casgs_rv.safety.runtime_monitor import (
     RuntimeSafetyMonitor
 )
 
-from gate3 import Gate3Result
+from casgs_rv.verification.gate3 import Gate3Result
 
-from disturbances import (
+from casgs_rv.plant.disturbances import (
     DisturbanceScenario,
     get_scenarios
 )
 
-from protected_simulation import (
+from casgs_rv.simulation.protected_simulation import (
     simulate_protected
 )
 
-from metrics import evaluate
+from casgs_rv.evaluation.metrics import evaluate
 
 
 def run_functional_tests():

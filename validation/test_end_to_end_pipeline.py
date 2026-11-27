@@ -1,7 +1,7 @@
 """Step 15.3 Regression Tests: Integrated Autonomous Pipeline & End-to-End Execution."""
-from autonomous_approval import AutonomousApprovalPipeline
-from final_benchmark import get_final_scenarios
-from dashboard_utils import run_dashboard_simulation
+from casgs_rv.pipeline.autonomous_approval import AutonomousApprovalPipeline
+from experiments.final_benchmark import get_final_scenarios
+from casgs_rv.dashboard.utils import run_dashboard_simulation
 from validation.test_utils import run_test_case
 
 

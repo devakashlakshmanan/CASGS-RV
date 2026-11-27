@@ -5,14 +5,14 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from config import (
+from casgs_rv.core.config import (
     V_REF,
     V_MIN,
     V_MAX,
     BENCHMARK_OUTPUT_DIR
 )
 
-from performance_evaluation import (
+from casgs_rv.evaluation.performance_evaluation import (
     METHODS,
     run_benchmark,
     summarize_results,

@@ -1,6 +1,6 @@
 """Step 15.3 Regression Tests: Rate-Limited Bumpless Gain Deployment."""
 import pandas as pd
-from config import (
+from casgs_rv.core.config import (
     REFINED_SAFE_GAIN_PATH,
     STARTUP_KP,
     STARTUP_KI,
@@ -11,9 +11,9 @@ from config import (
     BUMPLESS_TOL_A,
     DT,
 )
-from controller import PIController
-from gain_deployment import GainDeploymentManager
-from gate3 import Gate3Result
+from casgs_rv.control.controller import PIController
+from casgs_rv.deployment.gain_deployment import GainDeploymentManager
+from casgs_rv.verification.gate3 import Gate3Result
 from validation.test_utils import run_test_case
 
 

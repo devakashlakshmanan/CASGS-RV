@@ -1,7 +1,7 @@
 """Step 15.3 Regression Tests: Verification Gates (Gate 1, Gate 2, Gate 3)."""
 import pandas as pd
 import numpy as np
-from config import (
+from casgs_rv.core.config import (
     REFINED_SAFE_GAIN_PATH,
     REFINED_UNSAFE_GAIN_PATH,
     STARTUP_KP,
@@ -9,13 +9,13 @@ from config import (
     C_NOMINAL,
     GATE2_CERTAINTY_THRESHOLD,
 )
-from gate1 import SafeGainGate
-from gate2 import CertaintyGate
-from gate3 import ReplayVerificationGate
-from sensor_health import SensorStatus
-from disturbances import DisturbanceScenario
-from simulation import simulate
-from event_recorder import record_event
+from casgs_rv.verification.gate1 import SafeGainGate
+from casgs_rv.verification.gate2 import CertaintyGate
+from casgs_rv.verification.gate3 import ReplayVerificationGate
+from casgs_rv.estimation.sensor_health import SensorStatus
+from casgs_rv.plant.disturbances import DisturbanceScenario
+from casgs_rv.simulation.simulation import simulate
+from casgs_rv.estimation.event_recorder import record_event
 from validation.test_utils import run_test_case
 
 

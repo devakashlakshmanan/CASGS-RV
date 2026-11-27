@@ -5,13 +5,13 @@ import pandas as pd
 
 import matplotlib.pyplot as plt
 
-from config import (
+from casgs_rv.core.config import (
     AI_APPROVAL_OUTPUT_DIR
 )
 
-from disturbances import get_scenarios
+from casgs_rv.plant.disturbances import get_scenarios
 
-from autonomous_approval import (
+from casgs_rv.pipeline.autonomous_approval import (
     AutonomousApprovalPipeline
 )
 

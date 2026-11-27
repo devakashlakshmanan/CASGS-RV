@@ -7,7 +7,7 @@ import pandas as pd
 
 import matplotlib.pyplot as plt
 
-from config import (
+from casgs_rv.core.config import (
     V_REF,
     V_MIN,
     V_MAX,
@@ -16,15 +16,15 @@ from config import (
     E2E_DISTURBANCE_TIME_S
 )
 
-from disturbances import (
+from casgs_rv.plant.disturbances import (
     get_scenarios
 )
 
-from autonomous_approval import (
+from casgs_rv.pipeline.autonomous_approval import (
     AutonomousApprovalPipeline
 )
 
-from end_to_end import (
+from casgs_rv.pipeline.end_to_end import (
     evaluate_pair
 )
 

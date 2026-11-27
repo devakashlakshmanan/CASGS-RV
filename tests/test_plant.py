@@ -4,12 +4,12 @@ import matplotlib.pyplot as plt
 
 from scipy.integrate import solve_ivp
 
-from config import (
+from casgs_rv.core.config import (
     P_RATED, V_REF, V_MIN, V_MAX,
     V_TRIP_MIN, V_TRIP_MAX, DT, T_END
 )
 
-from plant import EVChargerPlant
+from casgs_rv.plant.plant import EVChargerPlant
 
 
 # Create the EV charger plant

@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 
 from scipy.integrate import trapezoid
 
-from config import (
+from casgs_rv.core.config import (
     V_REF,
     V_MIN,
     V_MAX,
@@ -15,7 +15,7 @@ from config import (
     KI_BASE
 )
 
-from simulation import simulate
+from casgs_rv.simulation.simulation import simulate
 
 
 # Run conventional PI simulation

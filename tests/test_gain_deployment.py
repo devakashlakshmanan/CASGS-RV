@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from config import (
+from casgs_rv.core.config import (
     V_REF,
     V_MIN,
     V_MAX,
@@ -20,26 +20,26 @@ from config import (
     BUMPLESS_TOL_A
 )
 
-from controller import PIController
+from casgs_rv.control.controller import PIController
 
-from gain_deployment import (
+from casgs_rv.deployment.gain_deployment import (
     GainDeploymentManager
 )
 
-from gate3 import Gate3Result
+from casgs_rv.verification.gate3 import Gate3Result
 
-from disturbances import (
+from casgs_rv.plant.disturbances import (
     DisturbanceScenario,
     get_scenarios
 )
 
-from simulation import simulate
+from casgs_rv.simulation.simulation import simulate
 
-from adaptive_simulation import (
+from casgs_rv.simulation.adaptive_simulation import (
     simulate_adaptive
 )
 
-from metrics import evaluate
+from casgs_rv.evaluation.metrics import evaluate
 
 
 def run_functional_tests():

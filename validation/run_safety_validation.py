@@ -14,10 +14,12 @@ import numpy as np
 import pandas as pd
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
+SRC_DIR = ROOT_DIR / "src"
+for _p in (SRC_DIR, ROOT_DIR):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
-from config import (
+from casgs_rv.core.config import (
     REFINED_SAFE_GAIN_PATH,
     REFINED_UNSAFE_GAIN_PATH,
     STARTUP_KP,
@@ -28,21 +30,21 @@ from config import (
     RLS_MAX_ESTIMATE_AGE_S,
     DT,
 )
-from disturbances import DisturbanceScenario
-from simulation import simulate
-from event_recorder import record_event, RecordedEvent
-from gate1 import SafeGainGate
-from gate2 import CertaintyGate
-from gate3 import ReplayVerificationGate, Gate3Result
-from sensor_health import SensorStatus
-from noise_robust_rls import estimate_from_measurements
-from independent_validation import validate_capacitance
-from controller import PIController
-from gain_deployment import GainDeploymentManager
-from runtime_monitor import RuntimeSafetyMonitor
-from autonomous_approval import AutonomousApprovalPipeline
-from final_benchmark import get_final_scenarios
-from protected_simulation import simulate_protected
+from casgs_rv.plant.disturbances import DisturbanceScenario
+from casgs_rv.simulation.simulation import simulate
+from casgs_rv.estimation.event_recorder import record_event, RecordedEvent
+from casgs_rv.verification.gate1 import SafeGainGate
+from casgs_rv.verification.gate2 import CertaintyGate
+from casgs_rv.verification.gate3 import ReplayVerificationGate, Gate3Result
+from casgs_rv.estimation.sensor_health import SensorStatus
+from casgs_rv.estimation.noise_robust_rls import estimate_from_measurements
+from casgs_rv.estimation.independent_validation import validate_capacitance
+from casgs_rv.control.controller import PIController
+from casgs_rv.deployment.gain_deployment import GainDeploymentManager
+from casgs_rv.safety.runtime_monitor import RuntimeSafetyMonitor
+from casgs_rv.pipeline.autonomous_approval import AutonomousApprovalPipeline
+from experiments.final_benchmark import get_final_scenarios
+from casgs_rv.simulation.protected_simulation import simulate_protected
 from validation.test_utils import run_test_case
 
 

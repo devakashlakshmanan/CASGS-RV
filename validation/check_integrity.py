@@ -15,10 +15,12 @@ import numpy as np
 import pandas as pd
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
+SRC_DIR = ROOT_DIR / "src"
+for _p in (SRC_DIR, ROOT_DIR):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
-from config import GP_FEATURES, GP_MODEL_PATH, REFINED_GP_MODEL_PATH, PSO_MODEL_PATH
+from casgs_rv.core.config import GP_FEATURES, GP_MODEL_PATH, REFINED_GP_MODEL_PATH, PSO_MODEL_PATH
 
 
 def sha256_file(path: Path) -> str:
@@ -49,39 +51,43 @@ def validate_source_and_assets() -> dict:
             compile_errors.append({"file": pf.relative_to(ROOT_DIR).as_posix(), "error": str(exc)})
 
     core_modules = [
-        "config",
-        "plant",
-        "controller",
-        "disturbances",
-        "simulation",
-        "metrics",
-        "cost_function",
-        "gp_model",
-        "candidate_selection",
-        "safe_region",
-        "safe_region_refinement",
-        "gate1",
-        "gate2",
-        "gate3",
-        "rls_estimator",
-        "noise_robust_rls",
-        "independent_validation",
-        "sensor_health",
-        "event_recorder",
-        "autonomous_approval",
-        "gain_deployment",
-        "runtime_monitor",
-        "protected_simulation",
-        "baseline_controllers",
-        "benchmark_scenarios",
-        "final_benchmark",
-        "gate_ablation",
-        "final_performance_report",
-        "dashboard_utils",
-        "ui.components",
-        "ui.charts",
-        "ui.navigation",
-        "ui.views",
+        "casgs_rv.core.config",
+        "casgs_rv.plant.plant",
+        "casgs_rv.plant.disturbances",
+        "casgs_rv.control.controller",
+        "casgs_rv.control.baseline_controllers",
+        "casgs_rv.ai.gp_model",
+        "casgs_rv.ai.candidate_selection",
+        "casgs_rv.verification.safe_region",
+        "casgs_rv.verification.safe_region_refinement",
+        "casgs_rv.verification.gain_sampling",
+        "casgs_rv.verification.gate1",
+        "casgs_rv.verification.gate2",
+        "casgs_rv.verification.gate3",
+        "casgs_rv.estimation.rls_estimator",
+        "casgs_rv.estimation.noise_robust_rls",
+        "casgs_rv.estimation.independent_validation",
+        "casgs_rv.estimation.sensor_health",
+        "casgs_rv.estimation.event_recorder",
+        "casgs_rv.deployment.gain_deployment",
+        "casgs_rv.safety.runtime_monitor",
+        "casgs_rv.simulation.simulation",
+        "casgs_rv.simulation.protected_simulation",
+        "casgs_rv.simulation.adaptive_simulation",
+        "casgs_rv.evaluation.cost_function",
+        "casgs_rv.evaluation.metrics",
+        "casgs_rv.evaluation.performance_evaluation",
+        "casgs_rv.pipeline.autonomous_approval",
+        "casgs_rv.pipeline.end_to_end",
+        "casgs_rv.dashboard.utils",
+        "casgs_rv.dashboard.components",
+        "casgs_rv.dashboard.charts",
+        "casgs_rv.dashboard.navigation",
+        "casgs_rv.dashboard.views",
+        "experiments.benchmark_scenarios",
+        "experiments.final_benchmark",
+        "experiments.gate_ablation",
+        "experiments.final_performance_report",
     ]
     import_errors = []
     for mod in core_modules:
@@ -94,7 +100,7 @@ def validate_source_and_assets() -> dict:
         ".streamlit/config.toml",
         "assets/styles.css",
         "app.py",
-        "dashboard_utils.py",
+        "src/casgs_rv/dashboard/utils.py",
         "requirements.txt",
     ]
     missing_assets = [a for a in required_assets if not (ROOT_DIR / a).exists()]

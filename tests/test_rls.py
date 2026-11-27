@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from config import (
+from casgs_rv.core.config import (
     V_REF,
     C_NOMINAL,
     KP_BASE,
@@ -15,11 +15,11 @@ from config import (
     RLS_TEST_ERROR_LIMIT
 )
 
-from disturbances import DisturbanceScenario
+from casgs_rv.plant.disturbances import DisturbanceScenario
 
-from simulation import simulate
+from casgs_rv.simulation.simulation import simulate
 
-from rls_estimator import CapacitanceRLS
+from casgs_rv.estimation.rls_estimator import CapacitanceRLS
 
 
 def get_rls_scenarios():

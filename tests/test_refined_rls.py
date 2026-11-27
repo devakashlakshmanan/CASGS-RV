@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from config import (
+from casgs_rv.core.config import (
     C_NOMINAL,
     STARTUP_KP,
     STARTUP_KI,
@@ -19,10 +19,10 @@ from config import (
     RLS_REFINED_OUTPUT_DIR
 )
 
-from disturbances import DisturbanceScenario
-from simulation import simulate
+from casgs_rv.plant.disturbances import DisturbanceScenario
+from casgs_rv.simulation.simulation import simulate
 
-from refined_rls import (
+from casgs_rv.estimation.refined_rls import (
     estimate_from_measurements
 )
 

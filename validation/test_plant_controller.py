@@ -1,10 +1,10 @@
 """Step 15.3 Regression Tests: Plant & PI Controller."""
 import numpy as np
-from config import V_REF, I_MAX, DT, V_TRIP_MIN, V_TRIP_MAX, STARTUP_KP, STARTUP_KI
-from plant import EVChargerPlant
-from controller import PIController
-from disturbances import DisturbanceScenario
-from simulation import simulate
+from casgs_rv.core.config import V_REF, I_MAX, DT, V_TRIP_MIN, V_TRIP_MAX, STARTUP_KP, STARTUP_KI
+from casgs_rv.plant.plant import EVChargerPlant
+from casgs_rv.control.controller import PIController
+from casgs_rv.plant.disturbances import DisturbanceScenario
+from casgs_rv.simulation.simulation import simulate
 from validation.test_utils import run_test_case
 
 

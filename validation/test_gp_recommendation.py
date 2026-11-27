@@ -1,10 +1,10 @@
 """Step 15.3 Regression Tests: Gaussian Process Gain Recommendation."""
 import numpy as np
 import pandas as pd
-from config import REFINED_GP_MODEL_PATH, REFINED_SAFE_GAIN_PATH, GP_FEATURES
-from gp_model import GPCostModel
-from candidate_selection import scenario_features, recommend_candidates
-from disturbances import DisturbanceScenario
+from casgs_rv.core.config import REFINED_GP_MODEL_PATH, REFINED_SAFE_GAIN_PATH, GP_FEATURES
+from casgs_rv.ai.gp_model import GPCostModel
+from casgs_rv.ai.candidate_selection import scenario_features, recommend_candidates
+from casgs_rv.plant.disturbances import DisturbanceScenario
 from validation.test_utils import run_test_case
 
 

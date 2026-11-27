@@ -6,32 +6,32 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from config import (
+from casgs_rv.core.config import (
     V_REF,
     GP_MODEL_PATH,
     GATE2_CERTAINTY_THRESHOLD
 )
 
-from gate1 import (
+from casgs_rv.verification.gate1 import (
     SafeGainGate,
     Gate1Result
 )
 
-from gate2 import (
+from casgs_rv.verification.gate2 import (
     CertaintyGate,
     log_gate2_decision
 )
 
-from sensor_health import SensorStatus
+from casgs_rv.estimation.sensor_health import SensorStatus
 
-from gp_model import GPCostModel
+from casgs_rv.ai.gp_model import GPCostModel
 
-from candidate_selection import (
+from casgs_rv.ai.candidate_selection import (
     recommend_candidates,
     scenario_features
 )
 
-from disturbances import get_scenarios
+from casgs_rv.plant.disturbances import get_scenarios
 
 
 def print_result(name, result):

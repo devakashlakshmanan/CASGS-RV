@@ -1,9 +1,9 @@
 """Step 15.3 Regression Tests: RLS Capacitance Estimation & Independent Validation."""
-from config import C_NOMINAL, RLS_C_MIN, RLS_C_MAX, STARTUP_KP, STARTUP_KI
-from disturbances import DisturbanceScenario
-from simulation import simulate
-from noise_robust_rls import estimate_from_measurements
-from independent_validation import validate_capacitance
+from casgs_rv.core.config import C_NOMINAL, RLS_C_MIN, RLS_C_MAX, STARTUP_KP, STARTUP_KI
+from casgs_rv.plant.disturbances import DisturbanceScenario
+from casgs_rv.simulation.simulation import simulate
+from casgs_rv.estimation.noise_robust_rls import estimate_from_measurements
+from casgs_rv.estimation.independent_validation import validate_capacitance
 from validation.test_utils import run_test_case
 
 

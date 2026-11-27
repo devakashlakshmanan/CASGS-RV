@@ -5,7 +5,7 @@ import pandas as pd
 
 import matplotlib.pyplot as plt
 
-from config import (
+from casgs_rv.core.config import (
     V_REF,
     V_MIN,
     V_MAX,
@@ -13,7 +13,7 @@ from config import (
     FINAL_BENCHMARK_SEEDS
 )
 
-from final_benchmark import (
+from experiments.final_benchmark import (
     METHODS,
     run_benchmark,
     summarize_benchmark,

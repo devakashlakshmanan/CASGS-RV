@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from config import (
+from casgs_rv.core.config import (
     KP_MIN,
     KP_MAX,
     KI_MIN,
@@ -18,18 +18,18 @@ from config import (
     GATE1_MATCH_TOL
 )
 
-from gate1 import (
+from casgs_rv.verification.gate1 import (
     SafeGainGate,
     log_gate1_decision
 )
 
-from gp_model import GPCostModel
+from casgs_rv.ai.gp_model import GPCostModel
 
-from candidate_selection import (
+from casgs_rv.ai.candidate_selection import (
     recommend_candidates
 )
 
-from disturbances import get_scenarios
+from casgs_rv.plant.disturbances import get_scenarios
 
 
 def print_result(name, result):
@@ -534,7 +534,7 @@ def main():
 
                 if result.decision == "PROJECT":
 
-                    from candidate_selection import (
+                    from casgs_rv.ai.candidate_selection import (
                         scenario_features
                     )
 
