@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-11-27T14:36:34.227583+00:00",
+  "timestamp_utc": "2026-11-27T15:05:30.468250+00:00",
   "classification": "CONDITIONALLY ACCEPTED \u2014 SOFTWARE POC",
   "total_tests": 69,
   "passed": 68,
@@ -29,7 +29,7 @@
     {
       "id": "REQ-05",
       "requirement": "Core backend & models unchanged vs frozen baseline",
-      "status": "PASS"
+      "status": "REVIEW"
     },
     {
       "id": "REQ-06",

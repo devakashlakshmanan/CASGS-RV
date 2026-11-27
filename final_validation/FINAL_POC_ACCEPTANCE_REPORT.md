@@ -3,7 +3,7 @@
 **Project:** CASGS-RV — Certainty-Aware Replay-Verified Safe Gain Tuning  
 **Target:** TECHgium 10th Edition  
 **Classification:** **CONDITIONALLY ACCEPTED — SOFTWARE POC**  
-**Generated (UTC):** 2026-11-27T14:36:34.227583+00:00
+**Generated (UTC):** 2026-11-27T15:05:30.468250+00:00
 
 ---
 
@@ -18,16 +18,16 @@ CASGS-RV is an offline Software-in-the-Loop (SIL) proof of concept for AI-driven
 
 | Module / Suite | Result | Details |
 |---|---|---|
-| Project & Dependency Integrity | `PASS` | 85 `.py` files compiled, `pip check` clean |
-| Backend Regression Suite | `PASS` | 29/29 passed (18.7308 s) |
+| Project & Dependency Integrity | `PASS` | 99 `.py` files compiled, `pip check` clean |
+| Backend Regression Suite | `PASS` | 29/29 passed (35.9301 s) |
 | Safety & Negative-Case Suite | `PASS` | 13/13 negative cases, 6/6 invariants |
 | Dashboard Acceptance (`AppTest`) | `PASS` | 12/13 passed, 1 not tested (browser screenshots) |
 | Experimental Claims Audit | `PASS` | 8/8 claims verified against CSVs |
 | Clean-Environment Reproducibility | `PASS` | See `reproducibility_report.md` |
 
 ## 3. Backend Integrity vs. Frozen Baseline
-- **Core Backend & Models Unchanged:** `True`
-- **Modified Tracked Files:** `['requirements.txt']` (`requirements.txt` duplicate/unpinned fix)
+- **Core Backend & Models Unchanged:** `False`
+- **Modified Tracked Files:** `['app.py', 'requirements.txt']` (`requirements.txt` duplicate/unpinned fix)
 
 ## 4. Release Readiness Assessment (Separated by Scope)
 - **Software POC Readiness:** **READY**

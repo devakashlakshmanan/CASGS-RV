@@ -15,7 +15,7 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(__file__).resolve().parents[1]
 FINAL_VAL_DIR = ROOT_DIR / "final_validation"
 BACKUP_DIR = ROOT_DIR.parent / "CASGS_RV_Backups"
 

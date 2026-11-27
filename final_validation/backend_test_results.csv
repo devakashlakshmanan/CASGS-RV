@@ -1,30 +1,30 @@
 test_id,module,description,expected,observed,execution_time_s,status,failure_reason,evidence
-PLT-01,Plant/PI,Nominal plant equilibrium,"dv=0, di=0 at 800V/30kW","dv=0.00e+00, di=0.00e+00",0.0001,PASS,,"EVChargerPlant.dynamics at 800V, 30kW"
-PLT-02,Plant/PI,Current saturation and anti-windup,Output <= 45A and recovers without windup,"u_sat=45.00 A, u_recover=-10.25 A",0.0134,PASS,,PIController saturation & anti-windup
+PLT-01,Plant/PI,Nominal plant equilibrium,"dv=0, di=0 at 800V/30kW","dv=0.00e+00, di=0.00e+00",0.034,PASS,,"EVChargerPlant.dynamics at 800V, 30kW"
+PLT-02,Plant/PI,Current saturation and anti-windup,Output <= 45A and recovers without windup,"u_sat=45.00 A, u_recover=-10.25 A",0.0162,PASS,,PIController saturation & anti-windup
 PLT-03,Plant/PI,Bumpless gain transfer,Control jump < 1e-6 A,jump=0.00e+00 A,0.0001,PASS,,PIController.set_gains_bumpless
-PLT-04,Plant/PI,Nominal closed-loop simulation,"Finite trajectory, tracks 800V, no trip","final_V=800.00 V, tripped=False",0.15,PASS,,simulation.simulate
-PLT-05,Plant/PI,Hard trip early termination,Tripped=True and t_stop < duration,"tripped=True, t_stop=0.0260 s < 0.2 s",0.0238,PASS,,Hard trip termination
+PLT-04,Plant/PI,Nominal closed-loop simulation,"Finite trajectory, tracks 800V, no trip","final_V=800.00 V, tripped=False",0.3525,PASS,,simulation.simulate
+PLT-05,Plant/PI,Hard trip early termination,Tripped=True and t_stop < duration,"tripped=True, t_stop=0.0260 s < 0.2 s",0.0441,PASS,,Hard trip termination
 GP-01,GP Recommendation,Feature construction & ordering,All 13 GP_FEATURES present,All 13 GP_FEATURES present,0.0,PASS,,candidate_selection.scenario_features
-GP-02,GP Recommendation,Model prediction & uncertainty,Finite predicted_cost and uncertainty_log,"cost=0.4545, unc=0.6454",0.0053,PASS,,GPCostModel.predict
-GP-03,GP Recommendation,Candidate ranking (top 5),1..5 sorted candidates returned,"returned=5 candidates, top Kp=1.803",0.0209,PASS,,recommend_candidates
-GP-04,GP Recommendation,Out-of-domain detection,out_of_domain=True for 50kW,out_of_domain=True,0.0051,PASS,,Domain check on 50kW load
-GP-05,GP Recommendation,Invalid/NaN input handling,Raises ValueError/KeyError,Rejected incomplete/NaN input cleanly,0.0009,PASS,,GPCostModel.predict input validation
-G1-01,Gate 1,Accept empirically verified gain,ACCEPT,"decision=ACCEPT, reason=Gain matches verified reference.",0.0001,PASS,,SafeGainGate.verify(STARTUP)
-G1-02,Gate 1,Reject known unsafe gain sample,REJECT,"decision=REJECT, reason=Proposal matches a rejected gain.",0.0003,PASS,,SafeGainGate.verify(unsafe sample)
+GP-02,GP Recommendation,Model prediction & uncertainty,Finite predicted_cost and uncertainty_log,"cost=0.4545, unc=0.6454",0.0728,PASS,,GPCostModel.predict
+GP-03,GP Recommendation,Candidate ranking (top 5),1..5 sorted candidates returned,"returned=5 candidates, top Kp=1.803",0.6471,PASS,,recommend_candidates
+GP-04,GP Recommendation,Out-of-domain detection,out_of_domain=True for 50kW,out_of_domain=True,0.0197,PASS,,Domain check on 50kW load
+GP-05,GP Recommendation,Invalid/NaN input handling,Raises ValueError/KeyError,Rejected incomplete/NaN input cleanly,0.0538,PASS,,GPCostModel.predict input validation
+G1-01,Gate 1,Accept empirically verified gain,ACCEPT,"decision=ACCEPT, reason=Gain matches verified reference.",0.0116,PASS,,SafeGainGate.verify(STARTUP)
+G1-02,Gate 1,Reject known unsafe gain sample,REJECT,"decision=REJECT, reason=Proposal matches a rejected gain.",0.0011,PASS,,SafeGainGate.verify(unsafe sample)
 G1-03,Gate 1,Reject invalid negative gain,REJECT,"decision=REJECT, reason=Proposed gains outside search bounds.",0.0,PASS,,"SafeGainGate.verify(-1.0, 0.0)"
-G2-01,Gate 2,Pass high-certainty safe candidate,PASS (>= 0.70),"decision=PASS, certainty=0.800",0.0055,PASS,,CertaintyGate.verify
+G2-01,Gate 2,Pass high-certainty safe candidate,PASS (>= 0.70),"decision=PASS, certainty=0.800",0.0196,PASS,,CertaintyGate.verify
 G2-02,Gate 2,Hold on excessive GP uncertainty,HOLD,"decision=HOLD, reason=Insufficient GP certainty.",0.0004,PASS,,CertaintyGate high-uncertainty HOLD
-G3-01,Gate 3,Robust twin replay evaluation,APPROVE or HOLD with 9 replay cases,"decision=APPROVE, passed_cases=9/9, rmse=0.0000V",3.1613,PASS,,ReplayVerificationGate.verify
-RLS-01,Estimation/IV,Nominal RLS capacitance estimation,c_hat within 15% of 2.0 mF,"c_hat=2.004 mF, converged=True, age=0.0605 s",0.2172,PASS,,noise_robust_rls
-RLS-02,Estimation/IV,Insufficient excitation rejection,converged=False,"converged=False, updates=0",0.1141,PASS,,Zero-excitation RLS check
-RLS-03,Estimation/IV,Independent validation pass on accurate C_hat,passed=True,"passed=True, residual=0.00793",0.3443,PASS,,independent_validation.validate_capacitance
-RLS-04,Estimation/IV,Independent validation reject inaccurate C_hat,passed=False,"passed=False, residual=inf",0.095,PASS,,Wrong capacitance rejection
-DEP-01,Gain Deployment,Reject HOLD Gate3 deployment request,accepted=False,"decision=HOLD, state=IDLE",0.0054,PASS,,GainDeploymentManager.request_deployment(HOLD)
-DEP-02,Gain Deployment,Rate-limited bumpless deployment,Respects rate limits & bumpless tolerance,"final=(1.883,144.5), max_jump=0.00e+00 A",0.0116,PASS,,Rate-limited bumpless deployment (synthetic Gate3 fixture)
-DEP-03,Gain Deployment,Deployment cancellation,Stops DEPLOYING cleanly,state=HOLD,0.0056,PASS,,GainDeploymentManager.cancel_deployment
-MON-01,Runtime Protection,Normal steady-state operation,"state=NORMAL, tripped=False","state=NORMAL, tripped=False",0.0119,PASS,,RuntimeSafetyMonitor normal operation
-MON-02,Runtime Protection,Hard overvoltage trip,"state=TRIPPED, ai_locked=True","state=TRIPPED, tripped=True, ai_locked=True",0.008,PASS,,Hard overvoltage trip
-MON-03,Runtime Protection,NaN sensor measurement handling,Protection/AI lock triggered,"state=TRIPPED, tripped=True, ai_locked=True",0.0046,PASS,,NaN sensor measurement handling
-MON-04,Runtime Protection,Oscillation detection & rollback,Triggers ROLLBACK/FALLBACK/TRIPPED,"state=TRIPPED, ai_locked=True",0.0314,PASS,,Oscillation detection & recovery
-E2E-01,End-to-End,Integrated Nominal Load Step pipeline,Valid autonomous decision and protected simulation,"decision=APPROVE, gain_updates=4, iae_imp=34.39%, rt_eligible=False",10.1924,PASS,,AutonomousApprovalPipeline + simulate_protected (Nominal Load Step)
-E2E-02,End-to-End,Upstream HOLD prevents gain deployment,gain_updates == 0 when decision != APPROVE,"scenario=Sensor Noise, decision=HOLD, stage=GATE2, gain_updates=0",4.3021,PASS,,HOLD gain preservation (Sensor Noise)
+G3-01,Gate 3,Robust twin replay evaluation,APPROVE or HOLD with 9 replay cases,"decision=APPROVE, passed_cases=9/9, rmse=0.0000V",3.959,PASS,,ReplayVerificationGate.verify
+RLS-01,Estimation/IV,Nominal RLS capacitance estimation,c_hat within 15% of 2.0 mF,"c_hat=2.004 mF, converged=True, age=0.0605 s",0.1244,PASS,,noise_robust_rls
+RLS-02,Estimation/IV,Insufficient excitation rejection,converged=False,"converged=False, updates=0",0.2486,PASS,,Zero-excitation RLS check
+RLS-03,Estimation/IV,Independent validation pass on accurate C_hat,passed=True,"passed=True, residual=0.00793",0.4193,PASS,,independent_validation.validate_capacitance
+RLS-04,Estimation/IV,Independent validation reject inaccurate C_hat,passed=False,"passed=False, residual=inf",0.1263,PASS,,Wrong capacitance rejection
+DEP-01,Gain Deployment,Reject HOLD Gate3 deployment request,accepted=False,"decision=HOLD, state=IDLE",0.0192,PASS,,GainDeploymentManager.request_deployment(HOLD)
+DEP-02,Gain Deployment,Rate-limited bumpless deployment,Respects rate limits & bumpless tolerance,"final=(1.883,144.5), max_jump=0.00e+00 A",0.0177,PASS,,Rate-limited bumpless deployment (synthetic Gate3 fixture)
+DEP-03,Gain Deployment,Deployment cancellation,Stops DEPLOYING cleanly,state=HOLD,0.0084,PASS,,GainDeploymentManager.cancel_deployment
+MON-01,Runtime Protection,Normal steady-state operation,"state=NORMAL, tripped=False","state=NORMAL, tripped=False",0.0175,PASS,,RuntimeSafetyMonitor normal operation
+MON-02,Runtime Protection,Hard overvoltage trip,"state=TRIPPED, ai_locked=True","state=TRIPPED, tripped=True, ai_locked=True",0.0061,PASS,,Hard overvoltage trip
+MON-03,Runtime Protection,NaN sensor measurement handling,Protection/AI lock triggered,"state=TRIPPED, tripped=True, ai_locked=True",0.0062,PASS,,NaN sensor measurement handling
+MON-04,Runtime Protection,Oscillation detection & rollback,Triggers ROLLBACK/FALLBACK/TRIPPED,"state=TRIPPED, ai_locked=True",0.0342,PASS,,Oscillation detection & recovery
+E2E-01,End-to-End,Integrated Nominal Load Step pipeline,Valid autonomous decision and protected simulation,"decision=APPROVE, gain_updates=4, iae_imp=34.39%, rt_eligible=False",18.6887,PASS,,AutonomousApprovalPipeline + simulate_protected (Nominal Load Step)
+E2E-02,End-to-End,Upstream HOLD prevents gain deployment,gain_updates == 0 when decision != APPROVE,"scenario=Sensor Noise, decision=HOLD, stage=GATE2, gain_updates=0",10.9815,PASS,,HOLD gain preservation (Sensor Noise)
