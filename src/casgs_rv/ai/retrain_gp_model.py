@@ -5,9 +5,9 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from gp_model import GPCostModel
-from disturbances import get_scenarios
-from candidate_selection import recommend_candidates
+from casgs_rv.ai.gp_model import GPCostModel
+from casgs_rv.plant.disturbances import get_scenarios
+from casgs_rv.ai.candidate_selection import recommend_candidates
 
 
 # Refined dataset paths

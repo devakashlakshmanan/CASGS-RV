@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from config import (
+from casgs_rv.core.config import (
     GP_BETA,
     TOP_CANDIDATES
 )

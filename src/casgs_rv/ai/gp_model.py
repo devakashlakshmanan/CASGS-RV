@@ -26,7 +26,7 @@ from sklearn.metrics import (
     r2_score
 )
 
-from config import (
+from casgs_rv.core.config import (
     GP_FEATURES,
     GP_RANDOM_STATE,
     GP_TEST_SIZE,
