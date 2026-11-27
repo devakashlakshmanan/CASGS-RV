@@ -5,7 +5,7 @@ import numpy as np
 
 from scipy.integrate import trapezoid
 
-from config import (
+from casgs_rv.core.config import (
     RLS_INITIAL_C,
     RLS_C_MIN,
     RLS_C_MAX,

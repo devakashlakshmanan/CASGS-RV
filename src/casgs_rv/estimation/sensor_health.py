@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from config import (
+from casgs_rv.core.config import (
     SENSOR_NOISE_REFERENCE,
     SENSOR_DELAY_REFERENCE,
     SENSOR_AGE_REFERENCE,

@@ -3,7 +3,7 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-from disturbances import DisturbanceScenario
+from casgs_rv.plant.disturbances import DisturbanceScenario
 
 
 @dataclass

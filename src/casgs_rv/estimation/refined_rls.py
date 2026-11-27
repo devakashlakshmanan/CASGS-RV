@@ -4,12 +4,12 @@ from dataclasses import asdict
 import numpy as np
 import pandas as pd
 
-from config import (
+from casgs_rv.core.config import (
     RLS_WINDOW_S,
     RLS_REFINED_STRIDE_S
 )
 
-from rls_estimator import CapacitanceRLS
+from casgs_rv.estimation.rls_estimator import CapacitanceRLS
 
 
 def estimate_from_measurements(

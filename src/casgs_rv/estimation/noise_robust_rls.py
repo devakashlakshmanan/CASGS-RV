@@ -1,13 +1,13 @@
 
 import numpy as np
 
-from config import (
+from casgs_rv.core.config import (
     RLS_WINDOW_S,
     RLS_FILTER_WINDOW_S,
     RLS_REFINED_STRIDE_S
 )
 
-from refined_rls import (
+from casgs_rv.estimation.refined_rls import (
     estimate_from_measurements
     as original_estimator
 )

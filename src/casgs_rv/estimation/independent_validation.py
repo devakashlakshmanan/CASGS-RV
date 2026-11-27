@@ -5,7 +5,7 @@ import numpy as np
 
 from scipy.integrate import trapezoid
 
-from config import (
+from casgs_rv.core.config import (
     RLS_C_MIN,
     RLS_C_MAX,
     RLS_MIN_DELTA_V,
@@ -15,7 +15,7 @@ from config import (
     RLS_INDEPENDENT_WINDOW_S
 )
 
-from noise_robust_rls import (
+from casgs_rv.estimation.noise_robust_rls import (
     causal_moving_average
 )
 
