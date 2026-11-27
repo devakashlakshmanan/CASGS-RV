@@ -1,7 +1,7 @@
 import streamlit as st
 from pathlib import Path
-from dashboard_utils import RESULTS, load_csv
-from ui.components import (
+from casgs_rv.dashboard.utils import RESULTS, load_csv
+from casgs_rv.dashboard.components import (
     page_header,
     render_telemetry_grid,
     section_heading

@@ -1,5 +1,5 @@
 import streamlit as st
-from ui.components import brand
+from casgs_rv.dashboard.components import brand
 
 PAGES = {
     "Project Overview": {

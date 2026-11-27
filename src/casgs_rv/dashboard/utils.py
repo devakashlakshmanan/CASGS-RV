@@ -5,25 +5,25 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 
-from config import (
+from casgs_rv.core.config import (
     STARTUP_KP,
     STARTUP_KI,
     REFINED_SAFE_GAIN_PATH,
     RLS_MAX_ESTIMATE_AGE_S
 )
 
-from autonomous_approval import (
+from casgs_rv.pipeline.autonomous_approval import (
     AutonomousApprovalPipeline
 )
 
-from protected_simulation import (
+from casgs_rv.simulation.protected_simulation import (
     simulate_protected
 )
 
-from metrics import evaluate
+from casgs_rv.evaluation.metrics import evaluate
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[3]
 
 RESULTS = ROOT / "results" / "refined"
 

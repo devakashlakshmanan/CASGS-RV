@@ -1,8 +1,8 @@
 import streamlit as st
 import pandas as pd
-from config import P_RATED, V_REF, C_NOMINAL, I_MAX
-from dashboard_utils import load_csv
-from ui.components import (
+from casgs_rv.core.config import P_RATED, V_REF, C_NOMINAL, I_MAX
+from casgs_rv.dashboard.utils import load_csv
+from casgs_rv.dashboard.components import (
     page_header,
     render_telemetry_grid,
     section_heading

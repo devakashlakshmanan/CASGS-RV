@@ -1,13 +1,13 @@
 import streamlit as st
 import pandas as pd
 
-from dashboard_utils import load_csv
-from ui.components import (
+from casgs_rv.dashboard.utils import load_csv
+from casgs_rv.dashboard.components import (
     page_header,
     render_telemetry_grid,
     section_heading
 )
-from ui.charts import render_chart, benchmark_chart
+from casgs_rv.dashboard.charts import render_chart, benchmark_chart
 
 
 def show_table(df):

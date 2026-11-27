@@ -3,17 +3,17 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-from config import STARTUP_KP, STARTUP_KI
-from autonomous_approval import AutonomousApprovalPipeline
-from final_benchmark import get_final_scenarios
-from dashboard_utils import run_dashboard_simulation
-from ui.components import (
+from casgs_rv.core.config import STARTUP_KP, STARTUP_KI
+from casgs_rv.pipeline.autonomous_approval import AutonomousApprovalPipeline
+from experiments.final_benchmark import get_final_scenarios
+from casgs_rv.dashboard.utils import run_dashboard_simulation
+from casgs_rv.dashboard.components import (
     page_header,
     render_telemetry_grid,
     section_heading,
     event_timeline
 )
-from ui.charts import (
+from casgs_rv.dashboard.charts import (
     render_chart,
     voltage_current_chart,
     gain_transition_chart,

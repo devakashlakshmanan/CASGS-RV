@@ -2,16 +2,16 @@ import streamlit as st
 import numpy as np
 import pandas as pd
 
-from config import C_NOMINAL, GATE2_CERTAINTY_THRESHOLD
-from dashboard_utils import load_csv
-from ui.components import (
+from casgs_rv.core.config import C_NOMINAL, GATE2_CERTAINTY_THRESHOLD
+from casgs_rv.dashboard.utils import load_csv
+from casgs_rv.dashboard.components import (
     page_header,
     render_telemetry_grid,
     section_heading,
     verification_pipeline,
     replay_matrix
 )
-from ui.charts import (
+from casgs_rv.dashboard.charts import (
     render_chart,
     certainty_gauge,
     safe_region_chart
