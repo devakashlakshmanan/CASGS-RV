@@ -1,7 +1,7 @@
 
 import numpy as np
 
-from config import C_NOMINAL, TAU, I_MAX
+from casgs_rv.core.config import C_NOMINAL, TAU, I_MAX
 
 
 class EVChargerPlant:

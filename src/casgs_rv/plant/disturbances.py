@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from config import P_RATED, C_NOMINAL
+from casgs_rv.core.config import P_RATED, C_NOMINAL
 
 
 @dataclass
