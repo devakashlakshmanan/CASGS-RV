@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from config import (
+from casgs_rv.core.config import (
     KP_BASE,
     KI_BASE,
     KP_MIN,
@@ -22,13 +22,13 @@ from config import (
     PSO_MODEL_PATH
 )
 
-from simulation import simulate
-from metrics import evaluate
-from cost_function import calculate_cost
-from disturbances import get_scenarios
+from casgs_rv.simulation.simulation import simulate
+from casgs_rv.evaluation.metrics import evaluate
+from casgs_rv.evaluation.cost_function import calculate_cost
+from casgs_rv.plant.disturbances import get_scenarios
 
-from gp_model import GPCostModel
-from candidate_selection import scenario_features
+from casgs_rv.ai.gp_model import GPCostModel
+from casgs_rv.ai.candidate_selection import scenario_features
 
 
 def manual_pi():
