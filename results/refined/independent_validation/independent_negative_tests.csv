@@ -1,0 +1,50 @@
+test_id,test_type,actual_capacitance_f,injected_capacitance_f,passed,decision,capacitance_f,normalized_residual,informative_windows,reason,test_passed
+1,Incorrect capacitance,0.0014,0.00098,False,HOLD,0.00098,inf,0,Invalid capacitance estimate.,True
+1,Incorrect capacitance,0.0014,0.00182,False,HOLD,0.00182,inf,1,Insufficient independent excitation.,True
+2,Incorrect capacitance,0.0014,0.00098,False,HOLD,0.00098,inf,0,Invalid capacitance estimate.,True
+2,Incorrect capacitance,0.0014,0.00182,False,HOLD,0.00182,0.2999851623716297,41,Independent residual exceeds limit.,True
+3,Incorrect capacitance,0.0014,0.00098,False,HOLD,0.00098,inf,0,Invalid capacitance estimate.,True
+3,Incorrect capacitance,0.0014,0.00182,False,HOLD,0.00182,inf,1,Insufficient independent excitation.,True
+4,Incorrect capacitance,0.0014,0.00098,False,HOLD,0.00098,inf,0,Invalid capacitance estimate.,True
+4,Incorrect capacitance,0.0014,0.00182,False,HOLD,0.00182,0.2450882878984058,2,Independent residual exceeds limit.,True
+5,Incorrect capacitance,0.0014,0.00098,False,HOLD,0.00098,inf,0,Invalid capacitance estimate.,True
+5,Incorrect capacitance,0.0014,0.00182,False,HOLD,0.00182,inf,1,Insufficient independent excitation.,True
+6,Incorrect capacitance,0.0014,0.00098,False,HOLD,0.00098,inf,0,Invalid capacitance estimate.,True
+6,Incorrect capacitance,0.0014,0.00182,False,HOLD,0.00182,0.30156716848161846,47,Independent residual exceeds limit.,True
+7,Incorrect capacitance,0.0014,0.00098,False,HOLD,0.00098,inf,0,Invalid capacitance estimate.,True
+7,Incorrect capacitance,0.0014,0.00182,False,HOLD,0.00182,0.2995801722499589,43,Independent residual exceeds limit.,True
+8,Incorrect capacitance,0.0014,0.00098,False,HOLD,0.00098,inf,0,Invalid capacitance estimate.,True
+8,Incorrect capacitance,0.0014,0.00182,False,HOLD,0.00182,0.30069559714693755,45,Independent residual exceeds limit.,True
+9,Incorrect capacitance,0.002,0.0014,False,HOLD,0.0014,0.3004578473340093,2,Independent residual exceeds limit.,True
+9,Incorrect capacitance,0.002,0.0026000000000000003,False,HOLD,0.0026000000000000003,0.2991497635797426,2,Independent residual exceeds limit.,True
+10,Incorrect capacitance,0.002,0.0014,False,HOLD,0.0014,0.30016041338849936,11,Independent residual exceeds limit.,True
+10,Incorrect capacitance,0.002,0.0026000000000000003,False,HOLD,0.0026000000000000003,0.2997029449029925,11,Independent residual exceeds limit.,True
+11,Incorrect capacitance,0.002,0.0014,False,HOLD,0.0014,0.2930604850879549,2,Independent residual exceeds limit.,True
+11,Incorrect capacitance,0.002,0.0026000000000000003,False,HOLD,0.0026000000000000003,0.3129369184087369,2,Independent residual exceeds limit.,True
+12,Incorrect capacitance,0.002,0.0014,False,HOLD,0.0014,0.32833369702573734,2,Independent residual exceeds limit.,True
+12,Incorrect capacitance,0.002,0.0026000000000000003,False,HOLD,0.0026000000000000003,0.24747505704349368,2,Independent residual exceeds limit.,True
+13,Incorrect capacitance,0.002,0.0014,False,HOLD,0.0014,0.32641878844105365,2,Independent residual exceeds limit.,True
+13,Incorrect capacitance,0.002,0.0026000000000000003,False,HOLD,0.0026000000000000003,0.2526935652276671,2,Independent residual exceeds limit.,True
+14,Incorrect capacitance,0.002,0.0014,False,HOLD,0.0014,0.30205079155721326,14,Independent residual exceeds limit.,True
+14,Incorrect capacitance,0.002,0.0026000000000000003,False,HOLD,0.0026000000000000003,0.29722495610187666,14,Independent residual exceeds limit.,True
+15,Incorrect capacitance,0.002,0.0014,False,HOLD,0.0014,0.3035064814130516,12,Independent residual exceeds limit.,True
+15,Incorrect capacitance,0.002,0.0026000000000000003,False,HOLD,0.0026000000000000003,0.29615985098100545,12,Independent residual exceeds limit.,True
+16,Incorrect capacitance,0.002,0.0014,False,HOLD,0.0014,0.29708685928777906,10,Independent residual exceeds limit.,True
+16,Incorrect capacitance,0.002,0.0026000000000000003,False,HOLD,0.0026000000000000003,0.30765868949911535,10,Independent residual exceeds limit.,True
+17,Incorrect capacitance,0.0026000000000000003,0.00182,False,HOLD,0.00182,0.3003072805055688,2,Independent residual exceeds limit.,True
+17,Incorrect capacitance,0.0026000000000000003,0.0033800000000000006,False,HOLD,0.0033800000000000006,inf,0,Invalid capacitance estimate.,True
+18,Incorrect capacitance,0.0026000000000000003,0.00182,False,HOLD,0.00182,0.3001556156094774,4,Independent residual exceeds limit.,True
+18,Incorrect capacitance,0.0026000000000000003,0.0033800000000000006,False,HOLD,0.0033800000000000006,inf,0,Invalid capacitance estimate.,True
+19,Incorrect capacitance,0.0026000000000000003,0.00182,False,HOLD,0.00182,0.2923982552622927,2,Independent residual exceeds limit.,True
+19,Incorrect capacitance,0.0026000000000000003,0.0033800000000000006,False,HOLD,0.0033800000000000006,inf,0,Invalid capacitance estimate.,True
+20,Incorrect capacitance,0.0026000000000000003,0.00182,False,HOLD,0.00182,0.3297984946416601,2,Independent residual exceeds limit.,True
+20,Incorrect capacitance,0.0026000000000000003,0.0033800000000000006,False,HOLD,0.0033800000000000006,inf,0,Invalid capacitance estimate.,True
+21,Incorrect capacitance,0.0026000000000000003,0.00182,False,HOLD,0.00182,0.3282751599827094,2,Independent residual exceeds limit.,True
+21,Incorrect capacitance,0.0026000000000000003,0.0033800000000000006,False,HOLD,0.0033800000000000006,inf,0,Invalid capacitance estimate.,True
+22,Incorrect capacitance,0.0026000000000000003,0.00182,False,HOLD,0.00182,0.3025264992054759,2,Independent residual exceeds limit.,True
+22,Incorrect capacitance,0.0026000000000000003,0.0033800000000000006,False,HOLD,0.0033800000000000006,inf,0,Invalid capacitance estimate.,True
+23,Incorrect capacitance,0.0026000000000000003,0.00182,False,HOLD,0.00182,0.3021461947432375,4,Independent residual exceeds limit.,True
+23,Incorrect capacitance,0.0026000000000000003,0.0033800000000000006,False,HOLD,0.0033800000000000006,inf,0,Invalid capacitance estimate.,True
+24,Incorrect capacitance,0.0026000000000000003,0.00182,False,HOLD,0.00182,0.2962439646485356,4,Independent residual exceeds limit.,True
+24,Incorrect capacitance,0.0026000000000000003,0.0033800000000000006,False,HOLD,0.0033800000000000006,inf,0,Invalid capacitance estimate.,True
+0,Insufficient excitation,,,False,HOLD,0.002,inf,0,Insufficient independent excitation.,True

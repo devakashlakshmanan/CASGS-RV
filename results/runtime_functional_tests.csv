@@ -1,0 +1,11 @@
+test,status
+Normal operation,PASS
+Hard voltage trip,PASS
+Overcurrent trip,PASS
+Invalid sensor trip,PASS
+Short disturbance tolerance,PASS
+Persistent violation detection,PASS
+Oscillation detection,PASS
+Rate-limited rollback recovery,PASS
+Failed recovery protective trip,PASS
+Sensor health failure,PASS

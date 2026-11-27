@@ -1,0 +1,6 @@
+test,fault_type,actual_ai_approval,final_state,ai_locked,trip_time_s,scenario,kp,ki,iae,overshoot_v,undershoot_v,max_deviation_v,peak_current_a,settling_time_ms,voltage_violation_events,current_violation_events,constraint_violations,violation_samples,tripped,safe
+Normal Operation,,True,NORMAL,False,,Normal Operation,1.0,250.0,0.2693376224907656,1.2886729257336356,31.41754951277187,31.41754951277187,44.869073700146934,9.000000000000007,0,0,0,0,False,True
+AI Failure,ai_failure,True,NORMAL,True,,AI Failure,1.0,250.0,0.2693376224907656,1.2886729257336356,31.41754951277187,31.41754951277187,44.869073700146934,9.000000000000007,0,0,0,0,False,True
+Sensor Failure,sensor_failure,True,TRIPPED,True,0.4,Sensor Failure,1.0,250.0,0.0,0.0,0.0,0.0,3.75,,0,0,0,0,True,False
+Invalid Sensor,sensor_nan,True,TRIPPED,True,0.4,Invalid Sensor,1.0,250.0,0.0,0.0,0.0,0.0,3.75,,0,0,0,0,True,False
+Sensor Bias,sensor_bias,True,TRIPPED,True,0.4077,Sensor Bias,1.0,250.0,0.38257150464021045,0.0,75.90137398637046,75.90137398637046,36.16419233161931,,1,0,1,51,True,False

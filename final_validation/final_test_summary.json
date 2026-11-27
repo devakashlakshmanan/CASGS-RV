@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-11-27T14:36:34.227583+00:00",
+  "classification": "CONDITIONALLY ACCEPTED \u2014 SOFTWARE POC",
+  "total_tests": 69,
+  "passed": 68,
+  "failed": 0,
+  "not_tested": 1,
+  "checklist": [
+    {
+      "id": "REQ-01",
+      "requirement": "Source compilation, imports & assets",
+      "status": "PASS"
+    },
+    {
+      "id": "REQ-02",
+      "requirement": "Dependency consistency (pip check, pinned reqs)",
+      "status": "PASS"
+    },
+    {
+      "id": "REQ-03",
+      "requirement": "Trained GP models & PSO gains integrity",
+      "status": "PASS"
+    },
+    {
+      "id": "REQ-04",
+      "requirement": "Experimental CSV datasets integrity",
+      "status": "PASS"
+    },
+    {
+      "id": "REQ-05",
+      "requirement": "Core backend & models unchanged vs frozen baseline",
+      "status": "PASS"
+    },
+    {
+      "id": "REQ-06",
+      "requirement": "Integrated backend regression suite (29 tests)",
+      "status": "PASS"
+    },
+    {
+      "id": "REQ-07",
+      "requirement": "Safety & negative-case validation (13 cases + 6 invariants)",
+      "status": "PASS"
+    },
+    {
+      "id": "REQ-08",
+      "requirement": "Dashboard functional & session-state tests (AppTest)",
+      "status": "PASS"
+    },
+    {
+      "id": "REQ-09",
+      "requirement": "Browser-rendered visual screenshot inspection",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "Experimental claims audit (8 claims)",
+      "status": "PASS"
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Clean-environment & extracted package reproducibility",
+      "status": "PASS"
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Technical docs, industrial roadmap & jury demo kit",
+      "status": "PASS"
+    }
+  ]
+}

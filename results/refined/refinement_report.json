@@ -1,0 +1,14 @@
+{
+    "startup_kp": 1.763327911517661,
+    "startup_ki": 114.47807427060941,
+    "fallback_kp": 1.763327911517661,
+    "fallback_ki": 114.47807427060941,
+    "original_candidates": 101,
+    "new_candidates": 80,
+    "total_candidates": 181,
+    "original_safe_gains": 1,
+    "refined_safe_gains": 25,
+    "connected_safe_gains": 25,
+    "training_records": 1629,
+    "distinct_reachable_target_available": true
+}

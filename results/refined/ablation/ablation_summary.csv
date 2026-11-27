@@ -1,0 +1,6 @@
+configuration,total_candidates,accepted_candidates,rejected_candidates,acceptance_rate_pct,unsafe_acceptances,unsafe_acceptance_rate_pct,beneficial_acceptances,beneficial_rejections,accepted_candidate_trips,accepted_candidate_violations,mean_accepted_iae_improvement_pct
+Full CASGS-RV,48,0,48,0.0,0,,0,34,0,0,
+Without Gate 1,48,0,48,0.0,0,,0,34,0,0,
+Without Gate 2,48,9,39,18.75,0,0.0,9,25,0,0,26.259198293246406
+Without Gate 3,48,1,47,2.083333333333333,1,100.0,0,34,1,8,-17.690865637889928
+Without All Gates,48,48,0,100.0,4,8.333333333333332,34,0,2,32,38.05060383787381

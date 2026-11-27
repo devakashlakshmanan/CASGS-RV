@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "models": {
+    "models/gp_cost_model.joblib": {
+      "exists": true,
+      "sha256": "b0c9a98abd23c771ed072ad843eab53668f51c7ded5055169d5f9a5d4475c21e",
+      "size_bytes": 4244495,
+      "matches_frozen_manifest": true,
+      "keys": [
+        "model",
+        "scaler",
+        "features",
+        "feature_min",
+        "feature_max"
+      ],
+      "feature_count": 13,
+      "features_match_config": true,
+      "sample_pred_mean": 0.29248149688294944,
+      "sample_pred_std": 0.8034058928449537,
+      "prediction_finite": true,
+      "status": "PASS"
+    },
+    "models/gp_refined_model.joblib": {
+      "exists": true,
+      "sha256": "9c13591c678d2d680285ee3b729c3805c4f3c32641224dca03cf5e762e0c4506",
+      "size_bytes": 13603343,
+      "matches_frozen_manifest": true,
+      "keys": [
+        "model",
+        "scaler",
+        "features",
+        "feature_min",
+        "feature_max"
+      ],
+      "feature_count": 13,
+      "features_match_config": true,
+      "sample_pred_mean": 0.3726467754172812,
+      "sample_pred_std": 0.6740726443557032,
+      "prediction_finite": true,
+      "status": "PASS"
+    },
+    "models/pso_gains.json": {
+      "exists": true,
+      "sha256": "19fd3b1d045bcbe4fa5ee113c2ffab6827fa1193c80eb82bf94cb494385382e6",
+      "keys": [
+        "kp",
+        "ki",
+        "cost",
+        "history"
+      ],
+      "status": "PASS"
+    }
+  }
+}

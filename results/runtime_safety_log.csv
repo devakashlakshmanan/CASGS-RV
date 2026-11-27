@@ -1,0 +1,11 @@
+test,time_s,state,action,reason,active_kp,active_ki,rollback_kp,rollback_ki,ai_locked
+AI Failure,0.4,NORMAL,FAULT_INJECTED,ai_failure,1.0,250.0,1.0,250.0,False
+AI Failure,0.4,NORMAL,AI_FAILURE_HOLD,Existing PI remains active.,1.0,250.0,1.0,250.0,True
+Sensor Failure,0.4,NORMAL,FAULT_INJECTED,sensor_failure,1.0,250.0,1.0,250.0,False
+Sensor Failure,0.4,TRIPPED,TRIP,Critical sensor health failure.,1.0,250.0,1.0,250.0,True
+Invalid Sensor,0.4,NORMAL,FAULT_INJECTED,sensor_nan,1.0,250.0,1.0,250.0,False
+Invalid Sensor,0.4,TRIPPED,TRIP,Non-finite critical measurement.,1.0,250.0,1.0,250.0,True
+Sensor Bias,0.4,NORMAL,FAULT_INJECTED,sensor_bias,1.0,250.0,1.0,250.0,False
+Sensor Bias,0.4077,ROLLBACK,ROLLBACK_REQUEST,Persistent voltage violation.,1.0,250.0,1.0,250.0,True
+Sensor Bias,0.4077,FALLBACK,FALLBACK_REQUEST,Rollback path unavailable.,1.0,250.0,1.0,250.0,True
+Sensor Bias,0.4077,TRIPPED,TRIP,Verified fallback path unavailable.,1.0,250.0,1.0,250.0,True

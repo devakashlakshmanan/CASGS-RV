@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-11-27T14:26:21.956161+00:00",
+  "negative_cases_total": 13,
+  "negative_cases_passed": 13,
+  "negative_cases_failed": 0,
+  "invariants_total": 6,
+  "invariants_passed": 6,
+  "combined_disturbance_reproduction": {
+    "scenario": "Combined Disturbances",
+    "initial_load_w": 3000,
+    "final_load_w": 30000,
+    "grid_sag_pu": 0.85,
+    "capacitance_f": 0.0014,
+    "scheduled_load_step_s": 0.5,
+    "tripped": true,
+    "t_stop_s": 0.4499,
+    "tripped_before_load_step": true,
+    "final_safety_state": "TRIPPED"
+  },
+  "status": "PASS"
+}

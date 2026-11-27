@@ -1,0 +1,13 @@
+requirement_id,requirement,status
+REQ-01,"Source compilation, imports & assets",PASS
+REQ-02,"Dependency consistency (pip check, pinned reqs)",PASS
+REQ-03,Trained GP models & PSO gains integrity,PASS
+REQ-04,Experimental CSV datasets integrity,PASS
+REQ-05,Core backend & models unchanged vs frozen baseline,PASS
+REQ-06,Integrated backend regression suite (29 tests),PASS
+REQ-07,Safety & negative-case validation (13 cases + 6 invariants),PASS
+REQ-08,Dashboard functional & session-state tests (AppTest),PASS
+REQ-09,Browser-rendered visual screenshot inspection,NOT TESTED
+REQ-10,Experimental claims audit (8 claims),PASS
+REQ-11,Clean-environment & extracted package reproducibility,PASS
+REQ-12,"Technical docs, industrial roadmap & jury demo kit",PASS

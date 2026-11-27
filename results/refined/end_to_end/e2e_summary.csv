@@ -1,0 +1,2 @@
+total_paired_tests,genuine_approval_scenarios,approved_test_runs,successful_pre_event_deployments,approved_deployment_tests_passed,hold_test_runs,hold_without_gain_changes,baseline_safe_runs,adaptive_safe_runs,baseline_trips,adaptive_trips,baseline_violations,adaptive_violations,total_gain_updates,maximum_output_jump_a,real_time_eligible_runs
+27,3,9,9,9,18,18,24,24,3,3,24,24,36,7.105427357601002e-15,0

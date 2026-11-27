@@ -1,0 +1,723 @@
+/* ==========================================================================
+   CASGS-RV PREMIUM LIGHT INDUSTRIAL DESIGN SYSTEM
+   Clean White Surfaces • Teal Accent • High Contrast Enterprise Interface
+   ========================================================================== */
+
+:root {
+    --casgs-primary: var(--primary-color, #0D9488);
+    --casgs-bg: var(--background-color, #F1F5F9);
+    --casgs-surface: var(--secondary-background-color, #FFFFFF);
+    --casgs-surface-raised: #FFFFFF;
+    --casgs-border: #E2E8F0;
+    --casgs-border-subtle: #F1F5F9;
+    --casgs-text: var(--text-color, #0F172A);
+    --casgs-muted: #64748B;
+    
+    /* Semantic Status Colors */
+    --casgs-success: #059669;
+    --casgs-success-bg: rgba(5, 150, 105, 0.09);
+    --casgs-success-border: rgba(5, 150, 105, 0.25);
+    
+    --casgs-warning: #D97706;
+    --casgs-warning-bg: rgba(217, 119, 6, 0.09);
+    --casgs-warning-border: rgba(217, 119, 6, 0.25);
+    
+    --casgs-danger: #DC2626;
+    --casgs-danger-bg: rgba(220, 38, 38, 0.09);
+    --casgs-danger-border: rgba(220, 38, 38, 0.25);
+    
+    --casgs-info: #0284C7;
+    --casgs-info-bg: rgba(2, 132, 199, 0.09);
+    --casgs-info-border: rgba(2, 132, 199, 0.25);
+
+    /* Subtle Card Elevation */
+    --casgs-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+    --casgs-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Base Layout & Typography */
+.stApp {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--casgs-bg);
+    color: var(--casgs-text);
+}
+
+.block-container {
+    max-width: 1600px !important;
+    padding-top: 1.2rem !important;
+    padding-bottom: 2.5rem !important;
+    padding-left: 1.8rem !important;
+    padding-right: 1.8rem !important;
+}
+
+/* ==========================================================================
+   SIDEBAR ARCHITECTURE & NAVIGATION
+   ========================================================================== */
+
+[data-testid="stSidebar"] {
+    min-width: 255px !important;
+    max-width: 275px !important;
+    border-right: 1px solid var(--casgs-border) !important;
+    background-color: var(--casgs-surface) !important;
+    box-shadow: 1px 0 3px rgba(0, 0, 0, 0.02) !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1.2rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    background-color: var(--casgs-surface) !important;
+}
+
+/* Branded Header */
+.casgs-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0 16px 0;
+    border-bottom: 1px solid var(--casgs-border);
+    margin-bottom: 14px;
+}
+
+.casgs-logo-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0D9488 0%, #0284C7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(13, 148, 136, 0.25);
+    flex-shrink: 0;
+}
+
+.casgs-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.casgs-brand-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    color: var(--casgs-text);
+}
+
+.casgs-brand-subtitle {
+    font-size: 9.5px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    color: var(--casgs-primary);
+    text-transform: uppercase;
+    margin-top: 3px;
+}
+
+/* Navigation Radiogroup */
+.sidebar-nav-label {
+    font-size: 10.5px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+    color: var(--casgs-muted);
+    text-transform: uppercase;
+    margin: 12px 0 6px 4px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    display: flex;
+    flex-direction: column;
+    gap: 3px !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 7px 11px !important;
+    border-radius: 8px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    transition: all 130ms ease !important;
+    cursor: pointer !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: rgba(13, 148, 136, 0.06) !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: rgba(13, 148, 136, 0.10) !important;
+    border: 1px solid rgba(13, 148, 136, 0.25) !important;
+    border-left: 3px solid var(--casgs-primary) !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label div[data-testid="stMarkdownContainer"] p {
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: var(--casgs-text) !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Sidebar Specifications Card */
+.sidebar-spec-panel {
+    background: #F8FAFC;
+    border: 1px solid var(--casgs-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 14px 0 10px 0;
+}
+
+.sidebar-spec-title {
+    font-size: 10.5px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+    color: var(--casgs-primary);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sidebar-spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    padding: 4px 0;
+    border-bottom: 1px solid #EDF2F7;
+}
+
+.sidebar-spec-row:last-child {
+    border-bottom: none;
+}
+
+.sidebar-spec-row span {
+    color: var(--casgs-muted);
+}
+
+.sidebar-spec-row b {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-weight: 600;
+    color: var(--casgs-text);
+}
+
+/* Status Badge in Sidebar */
+.sidebar-status-box {
+    background: rgba(13, 148, 136, 0.07);
+    border: 1px solid rgba(13, 148, 136, 0.20);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px 0;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+    color: #0F172A;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--casgs-primary);
+    box-shadow: 0 0 5px var(--casgs-primary);
+    display: inline-block;
+}
+
+.status-subtext {
+    font-size: 10.5px;
+    color: var(--casgs-muted);
+    margin-top: 3px;
+    line-height: 1.3;
+}
+
+/* Theme Guide */
+.sidebar-theme-guide {
+    background: #F8FAFC;
+    border: 1px solid var(--casgs-border);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 11px;
+    color: var(--casgs-muted);
+    margin-top: 10px;
+    line-height: 1.35;
+}
+
+.sidebar-theme-guide b {
+    color: var(--casgs-text);
+}
+
+/* ==========================================================================
+   PAGE HEADERS (STEP 14B.9(E))
+   ========================================================================== */
+
+.casgs-page-header {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 20px;
+    border: 1px solid var(--casgs-border);
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: var(--casgs-shadow-sm);
+    margin-bottom: 16px;
+    border-left: 4px solid var(--casgs-primary);
+}
+
+.casgs-eyebrow {
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    color: var(--casgs-primary);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+.casgs-page-title {
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    margin: 2px 0 4px 0;
+    color: var(--casgs-text);
+}
+
+.casgs-page-description {
+    font-size: 13px;
+    color: var(--casgs-muted);
+    line-height: 1.45;
+}
+
+/* ==========================================================================
+   MANDATORY RESPONSIVE TELEMETRY GRID (STEP 14C KEY CORRECTION)
+   ========================================================================== */
+
+.telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 14px;
+    align-items: stretch;
+    width: 100%;
+    margin: 10px 0 16px 0;
+}
+
+/* Dedicated Telemetry Card - Clean White Surface */
+.telemetry-card {
+    background: var(--casgs-surface);
+    border: 1px solid var(--casgs-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 116px;
+    box-sizing: border-box;
+    box-shadow: var(--casgs-shadow-sm);
+    transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    overflow: hidden;
+}
+
+.telemetry-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--casgs-primary);
+    box-shadow: var(--casgs-shadow-md);
+}
+
+.telemetry-card.card-accent {
+    border-left: 3px solid var(--casgs-primary);
+}
+
+.telemetry-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--casgs-muted);
+    line-height: 1.3;
+    white-space: normal;
+}
+
+/* Numerical Value Display — Strictly Protected from Fragmenting */
+.telemetry-value-wrapper {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 4px 0 6px 0;
+    white-space: nowrap !important;
+}
+
+.telemetry-value {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    color: var(--casgs-text);
+}
+
+.telemetry-unit {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.80;
+    margin-left: 3px;
+    color: var(--casgs-muted);
+    white-space: nowrap !important;
+    word-break: normal !important;
+}
+
+.telemetry-caption {
+    font-size: 11px;
+    color: var(--casgs-muted);
+    line-height: 1.35;
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+/* Status Pill Display — Words Intact */
+.telemetry-status-wrapper {
+    display: flex;
+    align-items: center;
+    margin: 6px 0 8px 0;
+}
+
+.telemetry-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+    white-space: nowrap !important;
+    word-break: normal !important;
+}
+
+.telemetry-status-pill .pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.pill-approved, .pill-normal, .pill-pass, .pill-eligible, .pill-converged {
+    color: #059669 !important;
+    background: rgba(5, 150, 105, 0.09) !important;
+    border: 1px solid rgba(5, 150, 105, 0.28) !important;
+}
+.pill-approved .pill-dot, .pill-normal .pill-dot, .pill-pass .pill-dot, .pill-eligible .pill-dot, .pill-converged .pill-dot {
+    background: #059669;
+    box-shadow: 0 0 5px #059669;
+}
+
+.pill-hold, .pill-rollback, .pill-fallback, .pill-deploying, .pill-warning {
+    color: #D97706 !important;
+    background: rgba(217, 119, 6, 0.09) !important;
+    border: 1px solid rgba(217, 119, 6, 0.28) !important;
+}
+.pill-hold .pill-dot, .pill-rollback .pill-dot, .pill-fallback .pill-dot, .pill-deploying .pill-dot {
+    background: #D97706;
+    box-shadow: 0 0 5px #D97706;
+}
+
+.pill-reject, .pill-fail, .pill-trip, .pill-tripped, .pill-unsafe {
+    color: #DC2626 !important;
+    background: rgba(220, 38, 38, 0.09) !important;
+    border: 1px solid rgba(220, 38, 38, 0.28) !important;
+}
+.pill-reject .pill-dot, .pill-fail .pill-dot, .pill-trip .pill-dot, .pill-tripped .pill-dot {
+    background: #DC2626;
+    box-shadow: 0 0 5px #DC2626;
+}
+
+.pill-ineligible, .pill-unconverged, .pill-not_evaluated, .pill-neutral {
+    color: #64748B !important;
+    background: rgba(100, 116, 139, 0.09) !important;
+    border: 1px solid rgba(100, 116, 139, 0.24) !important;
+}
+.pill-ineligible .pill-dot, .pill-unconverged .pill-dot, .pill-not_evaluated .pill-dot {
+    background: #64748B;
+}
+
+/* ==========================================================================
+   VERIFICATION PIPELINE CARDS (GATE 1, 2, 3)
+   ========================================================================== */
+
+.gate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 14px;
+    align-items: stretch;
+    width: 100%;
+    margin: 12px 0 16px 0;
+}
+
+.gate-card {
+    background: var(--casgs-surface);
+    border: 1px solid var(--casgs-border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 165px;
+    box-sizing: border-box;
+    box-shadow: var(--casgs-shadow-sm);
+}
+
+.gate-index {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--casgs-muted);
+}
+
+.gate-title {
+    font-size: 16px;
+    font-weight: 750;
+    margin: 6px 0 10px 0;
+    color: var(--casgs-text);
+}
+
+.gate-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 750;
+    width: fit-content;
+    white-space: nowrap;
+}
+
+.gate-reason {
+    font-size: 12px;
+    color: var(--casgs-muted);
+    line-height: 1.45;
+    margin-top: 10px;
+}
+
+/* ==========================================================================
+   STRUCTURED DIGITAL TWIN REPLAY MATRIX (GATE 3)
+   ========================================================================== */
+
+.replay-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 12px;
+    margin: 14px 0;
+}
+
+.replay-cell {
+    border: 1px solid var(--casgs-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    min-height: 95px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+    box-shadow: var(--casgs-shadow-sm);
+}
+
+.replay-cell-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--casgs-muted);
+}
+
+.replay-cell-status {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 4px 0;
+    white-space: nowrap;
+}
+
+.replay-cell-caption {
+    font-size: 11px;
+    color: var(--casgs-muted);
+}
+
+/* ==========================================================================
+   RUNTIME SAFETY EVENT TIMELINE
+   ========================================================================== */
+
+.timeline-event {
+    position: relative;
+    border-left: 2px solid var(--casgs-border);
+    padding: 2px 10px 18px 22px;
+    margin-left: 10px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -7px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.timeline-time {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 11px;
+    color: var(--casgs-muted);
+}
+
+.timeline-title {
+    font-size: 13.5px;
+    font-weight: 750;
+    margin: 3px 0 2px 0;
+    color: var(--casgs-text);
+}
+
+.timeline-description {
+    font-size: 12px;
+    color: var(--casgs-muted);
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   CARDS, PANELS & CONTAINERS
+   ========================================================================== */
+
+.casgs-card {
+    background: var(--casgs-surface);
+    border: 1px solid var(--casgs-border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--casgs-shadow-sm);
+}
+
+.casgs-card-title {
+    font-size: 14.5px;
+    font-weight: 750;
+    margin-bottom: 8px;
+    color: var(--casgs-text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.casgs-card-body {
+    font-size: 12.8px;
+    color: var(--casgs-muted);
+    line-height: 1.55;
+}
+
+.casgs-card-body b {
+    color: var(--casgs-text);
+}
+
+.casgs-card-body ul {
+    margin: 6px 0 0 18px;
+    padding: 0;
+}
+
+.casgs-card-body li {
+    margin-bottom: 4px;
+}
+
+/* Tabs */
+button[data-baseweb="tab"] {
+    font-weight: 650 !important;
+    font-size: 13px !important;
+    letter-spacing: 0.2px !important;
+    padding: 8px 16px !important;
+}
+
+/* Plotly Chart Containers */
+[data-testid="stPlotlyChart"] {
+    background: var(--casgs-surface) !important;
+    border: 1px solid var(--casgs-border) !important;
+    border-radius: 12px !important;
+    padding: 8px !important;
+    box-shadow: var(--casgs-shadow-sm) !important;
+}
+
+/* Forms & Tables */
+[data-testid="stForm"] {
+    border-radius: 12px !important;
+    padding: 16px !important;
+    border: 1px solid var(--casgs-border) !important;
+    background: var(--casgs-surface) !important;
+    box-shadow: var(--casgs-shadow-sm) !important;
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--casgs-border) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    background: #FFFFFF !important;
+}
+
+/* Buttons */
+.stButton>button, .stDownloadButton>button {
+    border-radius: 8px !important;
+    font-weight: 650 !important;
+    min-height: 40px !important;
+    transition: transform 120ms ease, box-shadow 120ms ease !important;
+}
+
+.stButton>button:hover, .stDownloadButton>button:hover {
+    transform: translateY(-1px) !important;
+}
+
+button[kind="primary"] {
+    background: linear-gradient(135deg, #0D9488 0%, #0284C7 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25) !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+    .telemetry-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+        gap: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        padding-top: 1rem !important;
+    }
+    
+    .telemetry-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .casgs-page-header {
+        padding: 12px 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .telemetry-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

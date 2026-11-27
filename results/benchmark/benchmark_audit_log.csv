@@ -1,0 +1,46 @@
+scenario,seed,time_s,state,action,reason,active_kp,active_ki,rollback_kp,rollback_ki,ai_locked
+Nominal Load Step,42,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Nominal Load Step,123,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Nominal Load Step,2026,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Full Load Decrease,42,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Full Load Decrease,123,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Full Load Decrease,2026,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Grid Voltage Dip,42,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Grid Voltage Dip,123,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Grid Voltage Dip,2026,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Sensor Noise,42,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Sensor Noise,123,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Sensor Noise,2026,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Sensor Delay,42,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Sensor Delay,123,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Sensor Delay,2026,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Capacitance -30%,42,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Capacitance -30%,123,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Capacitance -30%,2026,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Capacitance +30%,42,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Capacitance +30%,123,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Capacitance +30%,2026,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Combined Disturbances,42,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Combined Disturbances,42,0.161,ROLLBACK,ROLLBACK_REQUEST,Excessive oscillation.,1.0,250.0,1.0,250.0,True
+Combined Disturbances,42,0.161,FALLBACK,FALLBACK_REQUEST,Rollback path unavailable.,1.0,250.0,1.0,250.0,True
+Combined Disturbances,42,0.161,TRIPPED,TRIP,Verified fallback path unavailable.,1.0,250.0,1.0,250.0,True
+Combined Disturbances,123,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Combined Disturbances,123,0.18680000000000002,ROLLBACK,ROLLBACK_REQUEST,Excessive oscillation.,1.0,250.0,1.0,250.0,True
+Combined Disturbances,123,0.18680000000000002,FALLBACK,FALLBACK_REQUEST,Rollback path unavailable.,1.0,250.0,1.0,250.0,True
+Combined Disturbances,123,0.18680000000000002,TRIPPED,TRIP,Verified fallback path unavailable.,1.0,250.0,1.0,250.0,True
+Combined Disturbances,2026,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Combined Disturbances,2026,0.17320000000000002,ROLLBACK,ROLLBACK_REQUEST,Excessive oscillation.,1.0,250.0,1.0,250.0,True
+Combined Disturbances,2026,0.17320000000000002,FALLBACK,FALLBACK_REQUEST,Rollback path unavailable.,1.0,250.0,1.0,250.0,True
+Combined Disturbances,2026,0.17320000000000002,TRIPPED,TRIP,Verified fallback path unavailable.,1.0,250.0,1.0,250.0,True
+Unseen Medium Load,42,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Unseen Medium Load,123,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Unseen Medium Load,2026,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Unseen Grid Dip,42,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Unseen Grid Dip,123,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Unseen Grid Dip,2026,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Unseen Combined Conditions,42,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Unseen Combined Conditions,42,0.5267000000000001,ROLLBACK,ROLLBACK_REQUEST,Excessive oscillation.,1.0,250.0,1.0,250.0,True
+Unseen Combined Conditions,42,0.5267000000000001,FALLBACK,FALLBACK_REQUEST,Rollback path unavailable.,1.0,250.0,1.0,250.0,True
+Unseen Combined Conditions,42,0.5267000000000001,TRIPPED,TRIP,Verified fallback path unavailable.,1.0,250.0,1.0,250.0,True
+Unseen Combined Conditions,123,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False
+Unseen Combined Conditions,2026,0.1,NORMAL,AI_HOLD,No eligible AI recommendation.,1.0,250.0,1.0,250.0,False

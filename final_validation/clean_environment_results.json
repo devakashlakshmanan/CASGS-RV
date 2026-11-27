@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-11-27T14:35:46.321353+00:00",
+  "os": "Windows-10-10.0.19045-SP0",
+  "python_version": "3.14.3",
+  "release_zip": "D:\\CASGS_RV_Releases\\CASGS_RV_Final_POC_v1.0.zip",
+  "release_zip_sha256": "0fd8a50a8a0511b5d61baf54286ab44bb3929d681115d47cbca73f2c340b3e76",
+  "extracted_path_with_spaces": "D:\\CASGS_RV_CleanTest\\CASGS RV Extracted",
+  "pip_install_returncode": 0,
+  "pip_install_time_s": 314.1,
+  "pip_check_returncode": 0,
+  "pip_check_output": "No broken requirements found.",
+  "extracted_validation_returncode": 0,
+  "extracted_validation_time_s": 76.28,
+  "extracted_validation_stdout": "[1/5] Running integrity & dependency checks...\n[2/5] Running backend regression suite...\n      Backend: 29/29 PASSED\n[3/5] Running safety & negative-case validation...\n      Safety: 13/13 PASSED\n[4/5] Skipping dashboard AppTest in --quick mode.\n[5/5] Verifying experimental claims & frozen manifest comparison...\nValidation complete in 42.88s -> Classification: CONDITIONALLY ACCEPTED \u2014 SOFTWARE POC",
+  "extracted_apptest_returncode": 0,
+  "extracted_apptest_stdout": "EXTRACTED_APPTEST_OK",
+  "status": "PASS"
+}

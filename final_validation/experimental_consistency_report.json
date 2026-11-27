@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-11-27T14:26:35.598007+00:00",
+  "claims_checked": 8,
+  "claims_verified": 8,
+  "all_controller_safe_rates_pct": {
+    "CASGS-RV": 91.67,
+    "Gain-Scheduled PI": 91.67,
+    "Manual PI": 91.67,
+    "PSO PI": 91.67,
+    "Unfiltered GP": 91.67,
+    "Verified Startup PI": 91.67
+  },
+  "status": "PASS"
+}

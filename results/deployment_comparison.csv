@@ -1,0 +1,3 @@
+method,scenario,kp,ki,iae,overshoot_v,undershoot_v,max_deviation_v,peak_current_a,settling_time_ms,voltage_violation_events,current_violation_events,constraint_violations,violation_samples,tripped,safe
+Fixed PI,Full Load Increase,1.0,250.0,0.2693376224907656,1.2886729257336356,31.41754951277187,31.41754951277187,44.869073700146934,9.000000000000007,0,0,0,0,False,True
+CASGS-RV Deployment,Full Load Increase,1.0,250.0,0.2693376224907656,1.2886729257336356,31.41754951277187,31.41754951277187,44.869073700146934,9.000000000000007,0,0,0,0,False,True

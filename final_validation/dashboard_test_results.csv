@@ -1,0 +1,14 @@
+test_id,description,expected,observed,execution_time_s,status
+DASH-01,Application startup & Project Overview page,"Zero exceptions, renders overview","exceptions=0, radio_val=Project Overview",1.5161,PASS
+DASH-02,Navigate to 'Interactive Simulation',"Zero exceptions, renders page content",exceptions=0,0.0094,PASS
+DASH-03,Navigate to 'AI & Gate Verification',"Zero exceptions, renders page content",exceptions=0,0.0109,PASS
+DASH-04,Navigate to 'Controller Benchmark',"Zero exceptions, renders page content",exceptions=0,0.2007,PASS
+DASH-05,Navigate to 'Gate Ablation Study',"Zero exceptions, renders page content",exceptions=0,0.0904,PASS
+DASH-06,Navigate to 'Final Performance Report',"Zero exceptions, renders page content",exceptions=0,0.0158,PASS
+DASH-07,Navigate to 'Project Overview',"Zero exceptions, renders page content",exceptions=0,0.0123,PASS
+DASH-08,Run Nominal Load Step simulation in dashboard,Completes without exception and stores simulation_result,"decision=APPROVE, gain_updates=4",11.4596,PASS
+DASH-09,Session-state persistence on Verification Intelligence page,"Displays candidate audit, gauges, and replay matrix without rerunning simulation","persisted=True, exceptions=0",0.1857,PASS
+DASH-10,Technical Report rendering & download controls,Renders markdown report and CSV/MD download buttons,exceptions=0,0.0136,PASS
+DASH-11,Default Light Industrial Theme configuration,"base='light', #F1F5F9 bg, #0D9488 accent",config_verified=True,0.0003,PASS
+DASH-12,Live Streamlit HTTP server check (localhost:8501),HTTP 200,HTTP 200,0.0323,PASS
+DASH-13,"Browser-rendered visual & viewport inspection (1920x1080, 1366x768, 1280x720, dark mode)",Visual screenshots captured and inspected,Playwright/Selenium not installed in environment,0.0,NOT TESTED

@@ -1,0 +1,19 @@
+group,metric,valid_pairs,mean_improvement_pct,median_improvement_pct
+All scenarios,iae,21,13.740027194642298,0.0
+All scenarios,settling_time_ms,15,5.290697674418359,0.0
+All scenarios,overshoot_v,9,1.4148723276464448,0.0
+All scenarios,undershoot_v,18,1.3142223192052085,0.0
+All scenarios,max_deviation_v,21,1.732850128310084,0.0
+All scenarios,peak_current_a,24,-0.29606158495477564,0.0
+Successfully deployed,iae,9,32.060063454165366,34.388274951735305
+Successfully deployed,settling_time_ms,6,13.2267441860459,13.226744186045899
+Successfully deployed,overshoot_v,3,4.244616982939334,4.244616982939334
+Successfully deployed,undershoot_v,6,3.9426669576156246,3.942666957615625
+Successfully deployed,max_deviation_v,9,4.043316966056862,4.244616982939334
+Successfully deployed,peak_current_a,9,-0.7894975598794017,-0.3069651311337515
+HOLD scenarios,iae,12,0.0,0.0
+HOLD scenarios,settling_time_ms,9,0.0,0.0
+HOLD scenarios,overshoot_v,6,0.0,0.0
+HOLD scenarios,undershoot_v,12,0.0,0.0
+HOLD scenarios,max_deviation_v,12,0.0,0.0
+HOLD scenarios,peak_current_a,15,0.0,0.0

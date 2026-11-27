@@ -1,1 +1,99 @@
-# CASGS-RV
+# CASGS-RV — Certainty-Aware Replay-Verified Safe Gain Tuning
+
+**AI-Driven Closed-Loop Control Optimization for EV Charger DC-Link Voltage Regulation**  
+**Target:** TECHgium 10th Edition | **Stage:** Offline Software-in-the-Loop (SIL) Proof of Concept
+
+---
+
+## 1. Project Overview
+CASGS-RV is a safety-verified supervisory AI gain-tuning architecture for a 30 kW, 800 V EV fast-charger DC-link system. Rather than allowing a machine learning model to directly command power-electronic currents or blindly deploy unverified PI gains, CASGS-RV pairs a fast deterministic PI inner loop with a Gaussian Process (GP) surrogate optimizer gated by a three-stage verification pipeline, Recursive Least Squares (RLS) capacitance identification, rate-limited bumpless deployment, and runtime safety protection.
+
+## 2. Problem Statement
+Fixed PI controller gains tuned for nominal operating points can exhibit sluggish settling or excessive voltage overshoot when EV charger operating conditions shift (e.g., ±30% DC-link capacitance aging, load steps up to 30 kW, or grid voltage sags). Conversely, directly deploying AI-recommended gains without verification risks instability, soft-constraint violations, or protective hardware trips.
+
+## 3. Proposed Solution & Core Innovation
+CASGS-RV separates **fast deterministic control (`0.1 ms`)** from **slow supervisory AI optimization**, enforcing three sequential safety gates before any gain update is permitted:
+- **Gate 1 — Empirical Safe Region Verification:** Verifies candidate `(Kp, Ki)` against empirically validated safe/unsafe gain datasets and bounded projection.
+- **Gate 2 — Certainty Assessment:** Evaluates multi-factor heuristic certainty (GP epistemic uncertainty, safe-region margin, sensor health, and domain membership) against a `0.70` threshold.
+- **Gate 3 — Robust Digital Twin Replay:** Parameterizes a digital twin with RLS-estimated & independently validated capacitance `C_hat`, verifies twin tracking trust (`RMSE <= 2.0 V`), and simulates 9 robustness cases (`±15%` capacitance × 3 noise seeds) before issuing `APPROVE` or `HOLD`.
+
+## 4. System Specifications (`config.py`)
+| Parameter | Value | Description |
+|---|---|---|
+| Rated Power (`P_RATED`) | `30 kW` | EV charger rated power |
+| Reference Voltage (`V_REF`) | `800 V` | Nominal DC-link setpoint |
+| Nominal Capacitance (`C_NOMINAL`) | `2.0 mF` | DC-link capacitor bank (±30% variation) |
+| Current-Loop Time Constant (`TAU`) | `1.0 ms` | Inner current loop dynamics |
+| Current Limit (`I_MAX`) | `±45 A` | Converter current saturation ceiling |
+| Soft Voltage Limits (`V_MIN`, `V_MAX`) | `760–840 V` | ±5% regulation band |
+| Hard Trip Limits (`V_TRIP_MIN`, `V_TRIP_MAX`) | `720–880 V` | ±10% protective shutdown limits |
+| Simulation Step (`DT`) | `0.1 ms` | Euler integration step (`10 kHz`) |
+
+## 5. System Architecture
+```text
+Plant Event ─▶ Noise-Robust RLS ─▶ Independent Validation ─▶ GP Candidate Selection
+                                                                      │
+Runtime Safety Monitor ◀─ Bumpless Deployment ◀─ Gate 3 (Twin) ◀─ Gate 2 (Certainty) ◀─ Gate 1 (Safe Region)
+```
+See [`docs/SYSTEM_ARCHITECTURE.md`](docs/SYSTEM_ARCHITECTURE.md) and [`docs/ALGORITHM_REFERENCE.md`](docs/ALGORITHM_REFERENCE.md) for full details.
+
+## 6. Technology Stack
+- **Language:** Python 3.14.3
+- **Scientific & ML:** `numpy`, `scipy`, `pandas`, `scikit-learn` (Gaussian Process Regressor), `joblib`, `control`
+- **Dashboard & Visualization:** `streamlit==1.67.0`, `plotly==7.2.0`, Graphviz, custom CSS Grid light industrial theme
+
+## 7. Project Directory Structure
+```text
+CASGS-RV POC/
+├── app.py                      # Streamlit dashboard entry point
+├── config.py                   # Authoritative system parameters & thresholds
+├── dashboard_utils.py          # Simulation runner & CSV loader for dashboard
+├── requirements.txt            # Pinned application dependencies
+├── requirements-lock.txt       # Full tested environment lockfile
+├── setup_environment.bat       # Windows environment setup launcher
+├── launch_dashboard.bat        # Windows dashboard launcher
+├── run_validation.bat          # Windows validation launcher
+├── run_final_validation.py     # Consolidated Step 15 validation runner
+├── ui/                         # Modular frontend (components, charts, navigation, views/)
+├── assets/styles.css           # Light industrial CSS design system
+├── .streamlit/config.toml      # Default light theme configuration
+├── models/                     # Trained GP models & PSO baseline gains
+├── results/refined/            # Recorded benchmark, ablation & report datasets
+├── validation/                 # Step 15 regression, safety & dashboard test suites
+├── final_validation/           # Generated validation reports, manifests & metrics
+├── docs/                       # Architecture, algorithm, user & roadmap docs
+├── demo/                       # Jury demonstration scripts, scenarios & Q&A
+└── *.py                        # Core plant, controller, gates, RLS & benchmark modules
+```
+
+## 8. Installation & Execution Instructions (Windows)
+
+### Quick Setup & Launch
+1. Double-click or run `setup_environment.bat` to create `.venv` and install pinned dependencies.
+2. Run `launch_dashboard.bat` (or `.venv\Scripts\python.exe -m streamlit run app.py`) to start the dashboard at `http://localhost:8501`.
+
+### Manual Setup
+```cmd
+python -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+python -m pip check
+python -m streamlit run app.py
+```
+
+### Running Simulations & Validation
+- **Quick Validation:** `run_validation.bat --quick` (or `python run_final_validation.py --quick`)
+- **Full Validation:** `run_validation.bat --full` (or `python run_final_validation.py --full`)
+
+## 9. Experimental Validation Summary (Verified)
+- **Comparative Benchmark (`216` runs):** 6 controllers × 36 scenarios (`12` scenarios × `3` seeds). CASGS-RV achieved a **91.67% safe-run rate (33/36)**, **9.62% paired IAE improvement** over Verified Startup PI across completed pairs (`32.1%` in deployed runs), **76.58% fewer constraint violations**, and **50.60% lower worst voltage deviation** than Unfiltered GP.
+- **Autonomous Approval:** `3` genuine approval scenarios out of `12` evaluated (`9` successful subsequent offline deployments; `9` HOLD decisions preserving safe startup gains).
+- **Gate Ablation (`48` candidates):** Full CASGS-RV had `0` unsafe acceptances (`0` total accepted due to Gate 2 conservatism). Gate 3 uniquely blocked **Candidate #33**, which passed Gates 1 & 2 but caused a trip and 8 violations in independent validation.
+
+## 10. Known Limitations & Project Status
+- **Offline SIL POC Only:** Evaluated in Python numerical simulation; not validated on physical converters or HIL testbenches.
+- **Real-Time Ineligibility:** Python 9-case replay requires ~140–180 ms, exceeding the strict `5 ms` freshness window (`0` strict real-time eligible deployments).
+- **Combined Disturbance Limitation:** Extreme simultaneous load step + grid voltage sag + low capacitance trips all 6 evaluated controllers.
+- **Empirical vs. Formal:** Empirical safe regions and Gate 2 heuristics are not formal Lyapunov stability proofs.
+
+See [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) and [`docs/INDUSTRIAL_INTEGRATION_ROADMAP.md`](docs/INDUSTRIAL_INTEGRATION_ROADMAP.md) for full details.

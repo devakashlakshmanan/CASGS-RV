@@ -1,0 +1,9 @@
+test,status
+Bumpless transfer,PASS
+Independent gain boundary rejection,PASS
+Rejected recommendation retained gains,PASS
+Unverified gain rejection,PASS
+Disconnected transition rejection,PASS
+Rate-limited deployment completed,PASS
+Sensor fault stopped deployment,PASS
+Deployment paused during disturbance,PASS

@@ -1,0 +1,12 @@
+metric,value
+Total benchmark runs,216.0
+CASGS-RV safe run rate (%),91.66666666666666
+CASGS-RV protective trips,3.0
+Constraint violation reduction vs GP (%),76.58227848101265
+Worst voltage deviation reduction vs GP (%),50.59691433429778
+Paired IAE reduction vs Startup PI (%),9.61801903624961
+Genuine approval scenarios,3.0
+Successful pre-event deployments,9.0
+Approved deployment tests passed,9.0
+Real-time eligible runs,0.0
+Ablation candidate tests,48.0

@@ -1,0 +1,14 @@
+test_id,module,description,expected,observed,execution_time_s,status,failure_reason,evidence
+NEG-01,Negative Case,"Invalid Kp or Ki (0.0, -50.0)",Gate 1 REJECT,decision=REJECT,0.0,PASS,,Gate 1
+NEG-02,Negative Case,Known unsafe gain pair,Gate 1 REJECT,decision=REJECT (Proposal matches a rejected gain.),0.0004,PASS,,Gate 1
+NEG-03,Negative Case,Out-of-domain operating condition,Gate 2 HOLD,decision=HOLD (GP input outside training domain.),0.0,PASS,,Gate 2
+NEG-04,Negative Case,Excessive GP uncertainty,Gate 2 HOLD,decision=HOLD (Insufficient GP certainty.),0.0001,PASS,,Gate 2
+NEG-05,Negative Case,Insufficient safe-region certainty,Gate 2 HOLD,decision=HOLD (cert=0.276),0.0001,PASS,,Gate 2
+NEG-06,Negative Case,Unhealthy / unavailable sensor data,Gate 2 HOLD,decision=HOLD (Sensor data unavailable.),0.0,PASS,,Gate 2
+NEG-07,Negative Case,Insufficient RLS excitation,Prevent autonomous approval,"decision=HOLD, stage=GATE2",0.7093,PASS,,AutonomousApprovalPipeline
+NEG-08,Negative Case,Incorrect capacitance estimate (5 mF),Independent validation reject,"passed=False, residual=inf",0.1114,PASS,,IndependentValidation
+NEG-09,Negative Case,Stale capacitance estimate,Gate 3 HOLD,decision=HOLD (RLS estimate stale or invalid.),0.1565,PASS,,Gate 3
+NEG-10,Negative Case,Incomplete recorded event,Gate 3 HOLD,decision=HOLD (Recorded event incomplete or tripped.),0.2003,PASS,,Gate 3
+NEG-11,Negative Case,Untrustworthy digital twin,Gate 3 HOLD,"decision=HOLD, rmse=N/A, reason=Capacitance outside estimator bounds.",0.4066,PASS,,Gate 3
+NEG-12,Negative Case,Invalid or unverified deployment request,Deployment rejected,"hold_res=HOLD, unverified_res=HOLD",0.0086,PASS,,GainDeploymentManager
+NEG-13,Negative Case,NaN sensor & excessive voltage deviation,Protection / TRIPPED,"nan_state=TRIPPED, trip_state=TRIPPED",0.0248,PASS,,RuntimeSafetyMonitor

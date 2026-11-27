@@ -1,0 +1,10 @@
+scenario,pass_rate_percent
+Combined Disturbances,1.9801980198019802
+Sensor Delay,15.841584158415841
+Capacitance -30%,76.23762376237624
+Full Load Decrease,82.17821782178217
+Nominal Load Step,88.11881188118812
+Sensor Noise,88.11881188118812
+Full Load Increase,91.0891089108911
+Capacitance +30%,95.04950495049505
+Grid Voltage Dip,100.0

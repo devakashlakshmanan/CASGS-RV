@@ -1,0 +1,10 @@
+scenario,decision,reason,rank,gate1_decision,gate2_decision,overall_certainty,rls_estimate_age_s,passed,kp,ki,estimated_capacitance_f,twin_rmse_v,twin_max_error_v,mean_improvement_pct,worst_improvement_pct,passed_cases,total_cases,latency_ms
+Nominal Load Step,HOLD,RLS estimate not converged.,,,,,,,,,,,,,,,,
+Full Load Increase,APPROVE,Twin trusted and all robustness cases passed.,1.0,ACCEPT,PASS,0.8955251965825574,0.235,True,1.763327911517661,114.47807427060941,0.0020007627948641186,0.0010474676295063499,0.007789390420043674,22.90842142100376,20.242794440821633,9.0,9.0,5850.249700000859
+Full Load Decrease,HOLD,Candidate failed one or more robust replay cases.,1.0,ACCEPT,PASS,0.8938012894410428,0.235,False,1.763327911517661,114.47807427060941,0.002000798761521791,0.0013596568882732144,0.010171188825211175,-12.709711271213195,-16.004612756110575,0.0,9.0,5799.51280000023
+Grid Voltage Dip,HOLD,RLS estimate not converged.,,,,,,,,,,,,,,,,
+Sensor Noise,HOLD,RLS estimate not converged.,,,,,,,,,,,,,,,,
+Sensor Delay,HOLD,Candidate failed one or more robust replay cases.,1.0,ACCEPT,PASS,0.8,0.20999999999999996,False,1.763327911517661,114.47807427060941,0.0020001078406661306,0.0002836828995544441,0.0009722238064568955,-4342.577600048012,-13130.031397212597,6.0,9.0,5831.066300001112
+Capacitance -30%,HOLD,Candidate failed one or more robust replay cases.,1.0,ACCEPT,PASS,0.894081487612887,0.235,False,1.763327911517661,114.47807427060941,0.0014006846494403855,0.0014407073925472099,0.011690434935417215,32.693487757206576,-6.366903264427967,6.0,9.0,7385.456500000146
+Capacitance +30%,HOLD,No admissible AI candidates.,,,,,,,,,,,,,,,,
+Combined Disturbances,HOLD,Candidate failed one or more robust replay cases.,1.0,ACCEPT,PASS,0.75,0.004999999999999949,False,1.763327911517661,114.47807427060941,0.0014063562575034468,0.5809476070950818,1.7371288381270915,-587.4424592066825,-1818.2977293900396,0.0,9.0,5741.870399997424

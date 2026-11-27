@@ -1,0 +1,10 @@
+test,decision,passed,proposed_kp,proposed_ki,verified_kp,verified_ki,projection_distance,unsafe_distance,reason,latency_ms
+Invalid NaN gain,REJECT,False,,250.0,,,,,Non-finite gain proposal.,0.08449999950244091
+Invalid infinite gain,REJECT,False,1.0,inf,,,,,Non-finite gain proposal.,0.07080000068526715
+Kp above maximum,REJECT,False,4.0,250.0,,,,,Proposed gains outside search bounds.,0.12129999959142879
+Ki below minimum,REJECT,False,1.0,15.0,,,,,Proposed gains outside search bounds.,0.07170000026235357
+Conventional baseline,REJECT,False,1.0,250.0,,,,0.0,Proposal matches a rejected gain.,0.30890000198269263
+Known admissible gain,ACCEPT,True,1.763327911517661,114.47807427060941,1.763327911517661,114.47807427060941,0.0,0.045281753796686044,Gain matches verified reference.,24.553700000979006
+Nearby unverified gain,PROJECT,True,1.792327911517661,124.22807427060941,1.763327911517661,114.47807427060941,0.014142135623730954,0.045281753796686044,Projected onto nearest verified gain.,0.3582999997888692
+Known rejected gain,REJECT,False,1.0,250.0,,,,0.0,Proposal matches a rejected gain.,0.20939999740221538
+Missing reference test,HOLD,False,1.0,250.0,,,,,Safe gain dataset missing.,0.07230000119307078

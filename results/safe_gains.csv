@@ -1,0 +1,2 @@
+gain_id,source,kp,ki,mean_cost,worst_cost,mean_iae,worst_voltage_deviation_v,peak_current_a,total_violations,total_trips,passed_scenarios,total_scenarios,globally_safe
+7,LHS,1.763327911517661,114.47807427060941,0.6403200934557873,1.0873468891408034,0.366338910021566,39.72663502491628,44.98861527413838,0,0,9,9,True

@@ -1,0 +1,13 @@
+method,noise_std_v,seed,accepted_updates,converged,expected_decision,test_passed
+Original,0.0,42,0,False,HOLD,True
+Refined,0.0,42,0,False,HOLD,True
+Original,0.0,123,0,False,HOLD,True
+Refined,0.0,123,0,False,HOLD,True
+Original,0.0,456,0,False,HOLD,True
+Refined,0.0,456,0,False,HOLD,True
+Original,0.5,42,0,False,HOLD,True
+Refined,0.5,42,0,False,HOLD,True
+Original,0.5,123,0,False,HOLD,True
+Refined,0.5,123,0,False,HOLD,True
+Original,0.5,456,0,False,HOLD,True
+Refined,0.5,456,0,False,HOLD,True

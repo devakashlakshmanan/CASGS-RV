@@ -1,0 +1,14 @@
+test,time_s,decision,reason,active_kp,active_ki,target_kp,target_ki,output_jump_a,remaining_updates
+Normal Operation,0.1,HOLD,Active gains not in verified set.,1.0,250.0,1.763327911517661,114.47807427060941,0.0,0
+AI Failure,0.1,HOLD,Active gains not in verified set.,1.0,250.0,1.763327911517661,114.47807427060941,0.0,0
+AI Failure,0.4,CANCELLED,AI service unavailable.,1.0,250.0,1.763327911517661,114.47807427060941,0.0,0
+Sensor Failure,0.1,HOLD,Active gains not in verified set.,1.0,250.0,1.763327911517661,114.47807427060941,0.0,0
+Sensor Failure,0.4,CANCELLED,Critical sensor health failure.,1.0,250.0,1.763327911517661,114.47807427060941,0.0,0
+Invalid Sensor,0.1,HOLD,Active gains not in verified set.,1.0,250.0,1.763327911517661,114.47807427060941,0.0,0
+Invalid Sensor,0.4,CANCELLED,Non-finite critical measurement.,1.0,250.0,1.763327911517661,114.47807427060941,0.0,0
+Sensor Bias,0.1,HOLD,Active gains not in verified set.,1.0,250.0,1.763327911517661,114.47807427060941,0.0,0
+Sensor Bias,0.4077,CANCELLED,Persistent voltage violation.,1.0,250.0,1.763327911517661,114.47807427060941,0.0,0
+Sensor Bias,0.4077,HOLD,Active gains not verified.,1.0,250.0,,,0.0,0
+Sensor Bias,0.4077,CANCELLED,Rollback path unavailable.,1.0,250.0,,,0.0,0
+Sensor Bias,0.4077,HOLD,Active gains not verified.,1.0,250.0,,,0.0,0
+Sensor Bias,0.4077,CANCELLED,Verified fallback path unavailable.,1.0,250.0,,,0.0,0

@@ -1,0 +1,19 @@
+metric,verified_value,unit,source_file
+Total comparative benchmark runs,216,runs,final_benchmark_results.csv
+Controllers evaluated,6,controllers,final_controller_summary.csv
+CASGS-RV safe runs,33,runs,final_benchmark_results.csv
+CASGS-RV safe-run rate,91.67,%,final_benchmark_results.csv
+CASGS-RV protective trips,3,trips,final_benchmark_results.csv
+Paired IAE improvement vs Verified Startup PI (all completed pairs),9.62,%,final_paired_improvements.csv
+Deployed runs IAE improvement vs Verified Startup PI,32.06,%,final_benchmark_results.csv
+Constraint violation reduction vs Unfiltered GP,76.58,%,final_benchmark_results.csv
+Worst voltage deviation reduction vs Unfiltered GP,50.6,%,final_benchmark_results.csv
+Autonomous approval scenarios evaluated,12,scenarios,final_approval_summary.csv
+Genuine autonomous approval scenarios,3,scenarios,final_approval_summary.csv
+Autonomous HOLD scenarios,9,scenarios,final_approval_summary.csv
+Successful subsequent deployed runs (gain_updates > 0),9,runs,final_benchmark_results.csv
+Strict real-time eligible deployments (age + latency <= 5ms),0,runs,final_approval_summary.csv
+Ablation candidate evaluations,48,candidates,ablation_candidates.csv
+Full CASGS-RV ablation accepted candidates,0,candidates,ablation_summary.csv
+Full CASGS-RV ablation unsafe acceptances,0,candidates,ablation_summary.csv
+Gate 3 critical protective block candidate IDs,Combined Disturbances_2,id,ablation_candidates.csv

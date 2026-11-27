@@ -1,0 +1,14 @@
+scenario,test_type,tripped,safe,constraint_violations,max_deviation_v,final_safety_state,ai_locked,test_passed
+Nominal Load Step,Disturbance,False,True,0,2.597191266467803,NORMAL,False,True
+Full Load Increase,Disturbance,False,True,0,24.311207853973542,NORMAL,False,True
+Full Load Decrease,Disturbance,False,True,0,23.308929661054208,NORMAL,False,True
+Grid Voltage Dip,Disturbance,False,True,0,0.0,NORMAL,False,True
+Sensor Noise,Disturbance,False,True,0,2.6329089771255667,NORMAL,False,True
+Sensor Delay,Disturbance,False,True,0,4.216349705784637,NORMAL,False,True
+Capacitance -30%,Disturbance,False,True,0,29.091349149539383,NORMAL,False,True
+Capacitance +30%,Disturbance,False,True,0,21.81393785756461,NORMAL,False,True
+Combined Disturbances,Disturbance,False,True,0,39.72663502491628,RECOVERED,True,True
+ai_failure,Fault injection,False,True,0,2.597191266467803,NORMAL,True,True
+sensor_failure,Fault injection,True,False,0,0.0,TRIPPED,True,True
+sensor_nan,Fault injection,True,False,0,0.0,TRIPPED,True,True
+sensor_bias,Fault injection,True,False,1,62.810403465301874,TRIPPED,True,

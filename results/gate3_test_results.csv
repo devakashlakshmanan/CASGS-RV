@@ -1,0 +1,7 @@
+test,test_type,decision,passed,kp,ki,estimated_capacitance_f,twin_rmse_v,twin_max_error_v,mean_improvement_pct,worst_improvement_pct,passed_cases,total_cases,reason,latency_ms
+Gate 2 rejection,synthetic,HOLD,False,1.0,250.0,0.002,,,,,0,0,Gate 2 did not pass.,0.0030000010156072676
+Unconfirmed capacitance estimate,synthetic,HOLD,False,1.0,250.0,0.002,,,,,0,0,RLS estimate not converged.,0.06919999941601418
+Stale capacitance estimate,synthetic,HOLD,False,1.0,250.0,0.002,,,,,0,0,RLS estimate stale or invalid.,0.03730000025825575
+Incomplete recorded event,synthetic,HOLD,False,1.0,250.0,0.002,,,,,0,0,Recorded event incomplete or tripped.,0.024999997549457476
+Digital twin mismatch,synthetic,HOLD,False,1.0,250.0,0.002,20.0,20.0,,,0,0,Digital twin trust verification failed.,402.32079999987036
+Identical candidate gains,synthetic,HOLD,False,1.0,250.0,0.002,0.0,0.0,0.0,0.0,0,9,Candidate failed one or more robust replay cases.,5963.603199998033

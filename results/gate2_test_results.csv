@@ -1,0 +1,14 @@
+test,test_type,decision,passed,kp,ki,gp_certainty,region_certainty,sensor_certainty,overall_certainty,limiting_factor,reason,latency_ms
+Healthy operating conditions,synthetic,PASS,True,1.0,250.0,0.9048374180359595,1.0,0.95,0.9048374180359595,GP,All certainty requirements satisfied.,6.804899996495806
+High GP uncertainty,synthetic,HOLD,False,1.0,250.0,0.20189651799465538,1.0,0.95,0.20189651799465538,GP,Insufficient GP certainty.,0.6280999987211544
+Near rejected gain,synthetic,HOLD,False,1.0,250.0,0.9048374180359595,0.19999999999999998,0.95,0.19999999999999998,Region,Insufficient Region certainty.,0.3896000016538892
+Excessive sensor noise,synthetic,HOLD,False,1.0,250.0,0.9048374180359595,1.0,0.25,0.25,Sensor,Insufficient Sensor certainty.,0.6986000007600524
+Excessive sensor delay,synthetic,HOLD,False,1.0,250.0,0.9048374180359595,1.0,0.19999999999999996,0.19999999999999996,Sensor,Insufficient Sensor certainty.,0.7226000016089529
+Stale sensor measurement,synthetic,HOLD,False,1.0,250.0,0.9048374180359595,1.0,0.0,0.0,Sensor,Insufficient Sensor certainty.,0.4177000009804033
+Sensor data unavailable,synthetic,HOLD,False,1.0,250.0,0.9048374180359595,1.0,0.0,0.0,Sensor,Sensor data unavailable.,0.3558999997039791
+Invalid sensor measurement,synthetic,HOLD,False,1.0,250.0,0.9048374180359595,1.0,0.0,0.0,Sensor,Non-finite sensor data.,0.29350000113481656
+Inconsistent sensor measurement,synthetic,HOLD,False,1.0,250.0,0.9048374180359595,1.0,0.19999999999999996,0.19999999999999996,Sensor,Insufficient Sensor certainty.,0.4140999990340788
+Gate 1 rejection,synthetic,HOLD,False,,,0.0,0.0,0.0,0.0,Gate 1,Gate 1 did not pass.,0.005799996870337054
+Outside GP training domain,synthetic,HOLD,False,1.0,250.0,0.0,0.0,0.0,0.0,GP domain,GP input outside training domain.,0.06690000009257346
+Missing rejected gain information,synthetic,HOLD,False,1.0,250.0,0.9048374180359595,0.0,0.95,0.0,Region,Insufficient Region certainty.,0.35510000088834204
+Invalid GP uncertainty,synthetic,HOLD,False,1.0,250.0,0.0,1.0,0.95,0.0,GP,Insufficient GP certainty.,0.35570000181905925

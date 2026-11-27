@@ -1,0 +1,39 @@
+# Virtual environments
+.venv/
+.venv_validation/
+venv/
+env/
+
+# Python caches & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Archives & local backups
+*.zip
+*_backup.py
+*_step14b_backup.py
+*_step14b_backup.css
+ui_step14b_backup/
+
+# Temporary & scratch files
+scratch/
+*.log
+*.tmp
+
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*.json
+*secret*
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

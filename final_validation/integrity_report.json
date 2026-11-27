@@ -1,0 +1,22 @@
+{
+  "source_and_assets": {
+    "compiled_files_count": 85,
+    "compile_errors": [],
+    "imported_modules_count": 33,
+    "import_errors": [],
+    "missing_assets": [],
+    "status": "PASS"
+  },
+  "dependencies": {
+    "python_version": "3.14.3",
+    "pip_check_returncode": 0,
+    "pip_check_output": "No broken requirements found.",
+    "requirements_count": 47,
+    "duplicate_entries": [],
+    "unpinned_entries": [],
+    "status": "PASS"
+  },
+  "models_status": "PASS",
+  "datasets_status": "PASS",
+  "overall_status": "PASS"
+}

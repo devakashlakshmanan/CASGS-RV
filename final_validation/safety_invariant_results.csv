@@ -1,0 +1,7 @@
+invariant_id,invariant,status,evidence
+INV-01,Unapproved/HOLD decisions do not deploy AI gains,PASS,NEG-12 & E2E-02
+INV-02,Rejected Gate 1 candidates cannot pass downstream,PASS,"NEG-01, NEG-02"
+INV-03,Rate limits and bumpless transfer enforced,PASS,DEP-02 (jump < 1e-8 A)
+INV-04,Invalid/NaN measurements trigger protection,PASS,NEG-13
+INV-05,Protective trips terminate simulated trajectory,PASS,PLT-05 & Combined Disturbances tripped=True at t=0.4499s
+INV-06,Offline approval is not represented as real-time authorization,PASS,dashboard_utils conservative_age > 5 ms -> real_time_eligible=False
