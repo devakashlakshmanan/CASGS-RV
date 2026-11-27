@@ -40,5 +40,11 @@ if errorlevel 1 (
     exit /b 1
 )
 
+echo Configuring src/ package path in .venv...
+(
+    echo %CD%\src
+    echo %CD%
+) > ".venv\Lib\site-packages\casgs_rv.pth"
+
 echo [OK] Environment setup complete.
 exit /b 0
