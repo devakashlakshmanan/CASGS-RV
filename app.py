@@ -9,56 +9,47 @@ if str(SRC_DIR) not in sys.path:
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from casgs_rv.dashboard.components import load_styles, dashboard_footer
+from casgs_rv.dashboard.components import dashboard_footer, load_styles
 from casgs_rv.dashboard.navigation import render_sidebar
+from casgs_rv.dashboard.services.state_manager import init_session_state
 from casgs_rv.dashboard.views import (
-    render_overview_page,
-    render_simulation_page,
-    render_verification_page,
+    render_decision_centre_page,
+    render_home_page,
+    render_jury_demo_page,
+    render_lab3d_page,
+    render_model_validation_page,
     render_benchmark_page,
-    render_ablation_page,
-    render_report_page,
+    render_safety_lab_page,
+    render_workflow_page,
 )
 
 
-# ==========================================
-# PAGE CONFIGURATION & INITIALIZATION
-# ==========================================
-
 st.set_page_config(
-    page_title="CASGS-RV | Industrial Control Platform",
+    page_title="CASGS-RV | 3D EV Charging & AI Control Laboratory",
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-# Load centralized industrial stylesheet
+init_session_state()
+page = render_sidebar()
 load_styles()
 
-# Render compact branded navigation sidebar
-page = render_sidebar()
-
-
-# ==========================================
-# PAGE ROUTER
-# ==========================================
-
-if page == "Project Overview":
-    render_overview_page()
-elif page == "Interactive Simulation":
-    render_simulation_page()
-elif page == "AI & Gate Verification":
-    render_verification_page()
-elif page == "Controller Benchmark":
+if page == "Home & Getting Started":
+    render_home_page()
+elif page == "Interactive 3D Control Laboratory":
+    render_lab3d_page()
+elif page == "Step-by-Step AI Workflow":
+    render_workflow_page()
+elif page == "AI Decision Centre":
+    render_decision_centre_page()
+elif page == "Safety & Fault Laboratory":
+    render_safety_lab_page()
+elif page == "Performance Benchmark":
     render_benchmark_page()
-elif page == "Gate Ablation Study":
-    render_ablation_page()
-elif page == "Final Performance Report":
-    render_report_page()
-
-
-# ==========================================
-# APPLICATION FOOTER
-# ==========================================
+elif page == "Model Validation":
+    render_model_validation_page()
+elif page == "Guided Jury Demonstration":
+    render_jury_demo_page()
 
 dashboard_footer()

@@ -2,30 +2,14 @@ import streamlit as st
 from casgs_rv.dashboard.components import brand
 
 PAGES = {
-    "Project Overview": {
-        "title": "System Overview",
-        "icon": "🏢"
-    },
-    "Interactive Simulation": {
-        "title": "Plant Simulation",
-        "icon": "⚡"
-    },
-    "AI & Gate Verification": {
-        "title": "Verification Intelligence",
-        "icon": "🛡️"
-    },
-    "Controller Benchmark": {
-        "title": "Performance Analytics",
-        "icon": "📊"
-    },
-    "Gate Ablation Study": {
-        "title": "Gate Ablation",
-        "icon": "🔬"
-    },
-    "Final Performance Report": {
-        "title": "Technical Report",
-        "icon": "📋"
-    }
+    "Home & Getting Started": {"title": "Home & Getting Started", "icon": "🏠"},
+    "Interactive 3D Control Laboratory": {"title": "3D Control Laboratory", "icon": "⚡"},
+    "Step-by-Step AI Workflow": {"title": "Step-by-Step Workflow", "icon": "🔄"},
+    "AI Decision Centre": {"title": "AI Decision Centre", "icon": "🧠"},
+    "Safety & Fault Laboratory": {"title": "Safety & Fault Lab", "icon": "🛡️"},
+    "Performance Benchmark": {"title": "Performance Benchmark", "icon": "📊"},
+    "Model Validation": {"title": "Model Validation", "icon": "🔬"},
+    "Guided Jury Demonstration": {"title": "Guided Jury Demo", "icon": "🎯"},
 }
 
 
@@ -33,15 +17,43 @@ def render_sidebar():
     with st.sidebar:
         brand()
 
-        st.markdown('<div class="sidebar-nav-label">Platform Navigation</div>', unsafe_allow_html=True)
+        # Persistent Experience Mode & Theme Controls (Tasks 5 & 8)
+        c_mode, c_theme = st.columns(2)
+        with c_mode:
+            mode = st.selectbox(
+                "Mode",
+                ["Beginner", "Engineering"],
+                index=0 if st.session_state.get("user_mode", "Beginner") == "Beginner" else 1,
+                key="user_mode_select",
+                help="Beginner Mode uses plain language; Engineering Mode exposes full parameters and audit tables.",
+            )
+            st.session_state.user_mode = mode
+        with c_theme:
+            theme = st.selectbox(
+                "Theme",
+                ["Light", "Dark"],
+                index=0 if st.session_state.get("ui_theme", "Light") == "Light" else 1,
+                key="ui_theme_select",
+                help="Default Light Industrial theme or optional Dark Engineering Laboratory.",
+            )
+            st.session_state.ui_theme = theme
+
+        st.markdown('<div class="sidebar-nav-label">Laboratory Navigation</div>', unsafe_allow_html=True)
+
+        page_keys = list(PAGES.keys())
+        cur_page = st.session_state.get("active_page", page_keys[0])
+        if cur_page not in page_keys:
+            cur_page = page_keys[0]
 
         selected_key = st.radio(
             "Dashboard Navigation",
-            list(PAGES.keys()),
+            page_keys,
+            index=page_keys.index(cur_page),
             format_func=lambda k: f"{PAGES[k]['icon']}  {PAGES[k]['title']}",
             label_visibility="collapsed",
-            key="platform_nav_radio"
+            key="platform_nav_radio",
         )
+        st.session_state.active_page = selected_key
 
         st.markdown("""
         <div class="sidebar-spec-panel">
@@ -62,15 +74,9 @@ def render_sidebar():
         <div class="sidebar-status-box">
             <div class="status-indicator">
                 <span class="status-dot"></span>
-                <span>OFFLINE SIMULATION</span>
+                <span>OFFLINE SIL PROTOTYPE</span>
             </div>
-            <div class="status-subtext">Research Prototype • Hardware Disconnected</div>
-        </div>
-        """, unsafe_allow_html=True)
-
-        st.markdown("""
-        <div class="sidebar-theme-guide">
-            <b>Appearance Mode:</b> Toggle Dark/Light theme via <b>Settings (⋮) → Theme</b>.
+            <div class="status-subtext">Simulation Mode • Not Hardware Certified</div>
         </div>
         """, unsafe_allow_html=True)
 

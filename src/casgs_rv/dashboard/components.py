@@ -25,8 +25,41 @@ def number(value, digits=2):
 
 def load_styles():
     css_path = ROOT / "assets" / "styles.css"
-    if css_path.exists():
-        st.html(f"<style>{css_path.read_text(encoding='utf-8')}</style>")
+    css = css_path.read_text(encoding="utf-8") if css_path.exists() else ""
+    if st.session_state.get("ui_theme", "Light") == "Dark":
+        css += """
+        :root {
+            --casgs-primary: #14B8A6;
+            --casgs-bg: #080F1C;
+            --casgs-surface: #111C2E;
+            --casgs-surface-raised: #17243A;
+            --casgs-border: #263449;
+            --casgs-border-subtle: #1E293B;
+            --casgs-text: #F8FAFC;
+            --casgs-muted: #94A3B8;
+        }
+        .stApp, [data-testid="stAppViewContainer"] {
+            background-color: #080F1C !important;
+            color: #F8FAFC !important;
+        }
+        [data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {
+            background-color: #111C2E !important;
+            border-right-color: #263449 !important;
+        }
+        .casgs-page-header, .casgs-card, .telemetry-card, .gate-card, .replay-cell,
+        [data-testid="stPlotlyChart"], [data-testid="stForm"], [data-testid="stDataFrame"] {
+            background: #111C2E !important;
+            border-color: #263449 !important;
+            color: #F8FAFC !important;
+        }
+        .sidebar-spec-panel, .sidebar-theme-guide {
+            background: #0F172A !important;
+            border-color: #263449 !important;
+        }
+        .sidebar-spec-row { border-bottom-color: #1E293B !important; }
+        .status-indicator { color: #F8FAFC !important; }
+        """
+    st.html(f"<style>{css}</style>")
 
 
 def brand():
