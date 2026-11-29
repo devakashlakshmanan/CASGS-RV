@@ -109,7 +109,20 @@ docker compose --profile validate run --rm casgs-rv-validate
 - **Autonomous Approval:** `3` genuine approval scenarios out of `12` evaluated (`9` successful subsequent offline deployments; `9` HOLD decisions preserving safe startup gains).
 - **Gate Ablation (`48` candidates):** Full CASGS-RV had `0` unsafe acceptances (`0` total accepted due to Gate 2 conservatism). Gate 3 uniquely blocked **Candidate #33**, which passed Gates 1 & 2 but caused a trip and 8 violations in independent validation.
 
-## 10. Known Limitations & Project Status
+## 10. Interactive 3D Frontend & User Modes (Step 15B)
+- **8-Page Laboratory Navigation:**
+  1. `Home & Getting Started` — Beginner onboarding & plain-language glossary
+  2. `Interactive 3D Control Laboratory` — Three.js WebGL EV charger & synchronized playback
+  3. `Step-by-Step AI Workflow` — 12-stage 3D supervisory architecture walkthrough
+  4. `AI Decision Centre` — Plain-language explanations, certainty gauges & 3D Safe Gain Region
+  5. `Safety & Fault Laboratory` — Fault injection (`ai_failure`, `sensor_failure`, `sensor_nan`, `sensor_bias`) & protection
+  6. `Performance Benchmark` — 6-controller 216-run comparison & exports
+  7. `Model Validation` — 48-candidate Gate Ablation & technical report
+  8. `Guided Jury Demonstration` — 7 curated presentation demos (`"AI proposes. Evidence verifies. Control executes."`)
+- **Experience Modes:** Switch between **Beginner Mode** (plain language & simplified controls) and **Engineering Mode** (all 13 scenario inputs, GP uncertainty, residuals & audit tables) without resetting simulations.
+- **Themes & Offline 3D:** Default **Light** theme + optional **Dark** engineering theme; Three.js r128 + `OrbitControls` bundled locally in `src/casgs_rv/dashboard/assets/js/` with automatic 2D Canvas fallback if WebGL is unavailable.
+
+## 11. Known Limitations & Project Status
 - **Offline SIL POC Only:** Evaluated in Python numerical simulation; not validated on physical converters or HIL testbenches.
 - **Real-Time Ineligibility:** Python 9-case replay requires ~140–180 ms, exceeding the strict `5 ms` freshness window (`0` strict real-time eligible deployments).
 - **Combined Disturbance Limitation:** Extreme simultaneous load step + grid voltage sag + low capacitance trips all 6 evaluated controllers.

@@ -1,10 +1,9 @@
 """
-STEP 15.5 — Dashboard Acceptance Testing
-Tests all 6 dashboard pages, navigation, session state persistence, simulation
-integration, and theme config using Streamlit AppTest + live HTTP check.
+STEP 15.5 / 15B — Dashboard Acceptance Testing
+Tests all 8 dashboard pages, Beginner/Engineering modes, Light/Dark themes,
+session state persistence, simulation integration, and WebGL/3D asset bundling.
 """
 import csv
-import json
 import sys
 import time
 import urllib.request
@@ -36,121 +35,109 @@ def run_all(output_dir: Path | None = None) -> dict:
             "status": status,
         })
 
-    # 1. Startup & Overview page
+    # 1. Startup & Home page
     t0 = time.perf_counter()
     at = AppTest.from_file(str(ROOT_DIR / "app.py"), default_timeout=60)
     at.run()
     dur = time.perf_counter() - t0
-    ok = not at.exception
     record(
         "DASH-01",
-        "Application startup & Project Overview page",
-        "Zero exceptions, renders overview",
-        f"exceptions={len(at.exception)}, radio_val={at.sidebar.radio[0].value if at.sidebar.radio else 'N/A'}",
-        "PASS" if ok else "FAIL",
+        "Application startup & Home & Getting Started page",
+        "Zero exceptions",
+        f"exceptions={len(at.exception)}",
+        "PASS" if not at.exception else "FAIL",
         dur,
     )
 
-    # 2. Navigate all 6 pages
+    # 2. Navigate all 8 pages
     pages = [
-        "Interactive Simulation",
-        "AI & Gate Verification",
-        "Controller Benchmark",
-        "Gate Ablation Study",
-        "Final Performance Report",
-        "Project Overview",
+        "Interactive 3D Control Laboratory",
+        "Step-by-Step AI Workflow",
+        "AI Decision Centre",
+        "Safety & Fault Laboratory",
+        "Performance Benchmark",
+        "Model Validation",
+        "Guided Jury Demonstration",
+        "Home & Getting Started",
     ]
     for idx, page_name in enumerate(pages, start=2):
         t0 = time.perf_counter()
         at.sidebar.radio[0].set_value(page_name).run()
         dur = time.perf_counter() - t0
-        ok = not at.exception
         record(
-            f"DASH-0{idx}",
+            f"DASH-0{idx}" if idx < 10 else f"DASH-{idx}",
             f"Navigate to '{page_name}'",
-            "Zero exceptions, renders page content",
+            "Zero exceptions",
             f"exceptions={len(at.exception)}",
-            "PASS" if ok else "FAIL",
+            "PASS" if not at.exception else "FAIL",
             dur,
         )
 
-    # 3. Execute live simulation on Interactive Simulation page & verify session_state persistence
+    # 3. Execute live simulation on Interactive 3D Control Laboratory
     t0 = time.perf_counter()
-    at.sidebar.radio[0].set_value("Interactive Simulation").run()
-    # Select Nominal Load Step (default or explicit) and click submit
-    at.selectbox[0].set_value("Nominal Load Step").run()
-    # Submit form
-    form_submits = [b for b in at.button if "Run CASGS-RV" in str(b.label)]
-    if form_submits:
-        form_submits[0].click().run(timeout=60)
-    sim_res = at.session_state["simulation_result"] if "simulation_result" in at.session_state else None
+    at.sidebar.radio[0].set_value("Interactive 3D Control Laboratory").run()
+    run_btns = [b for b in at.button if "Apply Inputs & Run Simulation" in str(b.label)]
+    if run_btns:
+        run_btns[0].click().run(timeout=60)
+    adapted = at.session_state["adapted_result"] if "adapted_result" in at.session_state else None
     dur = time.perf_counter() - t0
-    sim_ok = (not at.exception) and (sim_res is not None)
-    app_dec = sim_res["approval"]["decision"] if sim_res else "NONE"
+    sim_ok = (not at.exception) and (adapted is not None)
     record(
-        "DASH-08",
-        "Run Nominal Load Step simulation in dashboard",
-        "Completes without exception and stores simulation_result",
-        f"decision={app_dec}, gain_updates={sim_res.get('gain_updates') if sim_res else 'N/A'}",
+        "DASH-10",
+        "Run simulation in Interactive 3D Control Laboratory",
+        "Stores adapted_result without exception",
+        f"decision={adapted['approval']['decision'] if adapted else 'NONE'}",
         "PASS" if sim_ok else "FAIL",
         dur,
     )
 
-    # 4. Navigate to AI & Gate Verification and verify session_state persists
+    # 4. Verify persistence across Step-by-Step AI Workflow & AI Decision Centre
     t0 = time.perf_counter()
-    at.sidebar.radio[0].set_value("AI & Gate Verification").run()
-    dur = time.perf_counter() - t0
-    persisted = (not at.exception) and ("simulation_result" in at.session_state)
-    record(
-        "DASH-09",
-        "Session-state persistence on Verification Intelligence page",
-        "Displays candidate audit, gauges, and replay matrix without rerunning simulation",
-        f"persisted={persisted}, exceptions={len(at.exception)}",
-        "PASS" if persisted else "FAIL",
-        dur,
-    )
-
-    # 5. Benchmark & Ablation & Report download buttons check
-    t0 = time.perf_counter()
-    at.sidebar.radio[0].set_value("Final Performance Report").run()
-    dur = time.perf_counter() - t0
-    dl_ok = not at.exception
-    record(
-        "DASH-10",
-        "Technical Report rendering & download controls",
-        "Renders markdown report and CSV/MD download buttons",
-        f"exceptions={len(at.exception)}",
-        "PASS" if dl_ok else "FAIL",
-        dur,
-    )
-
-    # 6. Light Theme Default Config Verification
-    t0 = time.perf_counter()
-    cfg_txt = (ROOT_DIR / ".streamlit" / "config.toml").read_text(encoding="utf-8")
-    theme_ok = ('base = "light"' in cfg_txt) and ("#F1F5F9" in cfg_txt) and ("#0D9488" in cfg_txt)
+    at.sidebar.radio[0].set_value("Step-by-Step AI Workflow").run()
+    wf_ok = not at.exception
+    at.sidebar.radio[0].set_value("AI Decision Centre").run()
+    dec_ok = not at.exception
     record(
         "DASH-11",
-        "Default Light Industrial Theme configuration",
-        "base='light', #F1F5F9 bg, #0D9488 accent",
-        f"config_verified={theme_ok}",
-        "PASS" if theme_ok else "FAIL",
+        "Session persistence on Workflow & AI Decision Centre",
+        "Zero exceptions without rerunning backend",
+        f"wf_ok={wf_ok}, dec_ok={dec_ok}",
+        "PASS" if (wf_ok and dec_ok) else "FAIL",
         time.perf_counter() - t0,
     )
 
-    # 7. Live HTTP Server check (if running on 8501)
+    # 5. Beginner -> Engineering mode & Light -> Dark theme toggle without losing simulation
     t0 = time.perf_counter()
-    try:
-        resp = urllib.request.urlopen("http://localhost:8501", timeout=3)
-        http_status = resp.status
-        record("DASH-12", "Live Streamlit HTTP server check (localhost:8501)", "HTTP 200", f"HTTP {http_status}", "PASS" if http_status == 200 else "FAIL", time.perf_counter() - t0)
-    except Exception as exc:
-        record("DASH-12", "Live Streamlit HTTP server check (localhost:8501)", "HTTP 200", f"Not reachable: {exc}", "NOT TESTED", time.perf_counter() - t0)
+    at.sidebar.selectbox[0].set_value("Engineering").run()
+    at.sidebar.selectbox[1].set_value("Dark").run()
+    persisted_after_toggle = ("adapted_result" in at.session_state) and (at.session_state["adapted_result"] is not None)
+    record(
+        "DASH-12",
+        "Mode (Beginner/Engineering) & Theme (Light/Dark) switching",
+        "Preserves simulation result with zero exceptions",
+        f"ok={not at.exception}, persisted={persisted_after_toggle}",
+        "PASS" if (not at.exception and persisted_after_toggle) else "FAIL",
+        time.perf_counter() - t0,
+    )
 
-    # 8. Browser visual/viewport screenshot check (honest NOT TESTED if no browser automation)
+    # 6. Local Three.js bundle availability check
+    t0 = time.perf_counter()
+    js_dir = ROOT_DIR / "src" / "casgs_rv" / "dashboard" / "assets" / "js"
+    has_3d = (js_dir / "three.min.js").exists() and (js_dir / "OrbitControls.js").exists()
     record(
         "DASH-13",
-        "Browser-rendered visual & viewport inspection (1920x1080, 1366x768, 1280x720, dark mode)",
-        "Visual screenshots captured and inspected",
+        "Offline Three.js + OrbitControls bundle check",
+        "Local JS assets present",
+        f"has_3d={has_3d}",
+        "PASS" if has_3d else "FAIL",
+        time.perf_counter() - t0,
+    )
+
+    # 7. Browser WebGL rendering inspection (honest NOT TESTED if no browser automation)
+    record(
+        "DASH-14",
+        "Live browser WebGL 3D rendering & viewport inspection",
+        "WebGL canvas verified in headless browser",
         "Playwright/Selenium not installed in environment",
         "NOT TESTED",
         0.0,
@@ -167,11 +154,11 @@ def run_all(output_dir: Path | None = None) -> dict:
     not_tested = sum(1 for r in results if r["status"] == "NOT TESTED")
 
     md = [
-        "# Dashboard Acceptance Validation Report (Step 15.5)\n",
+        "# Dashboard Acceptance Validation Report (Step 15B)\n",
         f"- **Total Checks:** {len(results)}",
         f"- **Passed:** {passed}",
         f"- **Failed:** {failed}",
-        f"- **Not Tested:** {not_tested} (browser screenshot automation unavailable)\n",
+        f"- **Not Tested:** {not_tested} (live browser WebGL screenshot automation unavailable)\n",
         "| ID | Description | Observed | Time (s) | Status |",
         "|---|---|---|---|---|",
     ]

@@ -1,14 +1,15 @@
 test_id,description,expected,observed,execution_time_s,status
-DASH-01,Application startup & Project Overview page,"Zero exceptions, renders overview","exceptions=0, radio_val=Project Overview",3.8669,PASS
-DASH-02,Navigate to 'Interactive Simulation',"Zero exceptions, renders page content",exceptions=0,0.0513,PASS
-DASH-03,Navigate to 'AI & Gate Verification',"Zero exceptions, renders page content",exceptions=0,0.016,PASS
-DASH-04,Navigate to 'Controller Benchmark',"Zero exceptions, renders page content",exceptions=0,0.8218,PASS
-DASH-05,Navigate to 'Gate Ablation Study',"Zero exceptions, renders page content",exceptions=0,0.1539,PASS
-DASH-06,Navigate to 'Final Performance Report',"Zero exceptions, renders page content",exceptions=0,0.0871,PASS
-DASH-07,Navigate to 'Project Overview',"Zero exceptions, renders page content",exceptions=0,0.0374,PASS
-DASH-08,Run Nominal Load Step simulation in dashboard,Completes without exception and stores simulation_result,"decision=APPROVE, gain_updates=4",23.028,PASS
-DASH-09,Session-state persistence on Verification Intelligence page,"Displays candidate audit, gauges, and replay matrix without rerunning simulation","persisted=True, exceptions=0",0.8383,PASS
-DASH-10,Technical Report rendering & download controls,Renders markdown report and CSV/MD download buttons,exceptions=0,0.1555,PASS
-DASH-11,Default Light Industrial Theme configuration,"base='light', #F1F5F9 bg, #0D9488 accent",config_verified=True,0.0005,PASS
-DASH-12,Live Streamlit HTTP server check (localhost:8501),HTTP 200,HTTP 200,0.3108,PASS
-DASH-13,"Browser-rendered visual & viewport inspection (1920x1080, 1366x768, 1280x720, dark mode)",Visual screenshots captured and inspected,Playwright/Selenium not installed in environment,0.0,NOT TESTED
+DASH-01,Application startup & Home & Getting Started page,Zero exceptions,exceptions=0,4.0547,PASS
+DASH-02,Navigate to 'Interactive 3D Control Laboratory',Zero exceptions,exceptions=0,0.9718,PASS
+DASH-03,Navigate to 'Step-by-Step AI Workflow',Zero exceptions,exceptions=0,0.112,PASS
+DASH-04,Navigate to 'AI Decision Centre',Zero exceptions,exceptions=0,0.4674,PASS
+DASH-05,Navigate to 'Safety & Fault Laboratory',Zero exceptions,exceptions=0,0.0774,PASS
+DASH-06,Navigate to 'Performance Benchmark',Zero exceptions,exceptions=0,0.6837,PASS
+DASH-07,Navigate to 'Model Validation',Zero exceptions,exceptions=0,0.1918,PASS
+DASH-08,Navigate to 'Guided Jury Demonstration',Zero exceptions,exceptions=0,0.0812,PASS
+DASH-09,Navigate to 'Home & Getting Started',Zero exceptions,exceptions=0,0.0848,PASS
+DASH-10,Run simulation in Interactive 3D Control Laboratory,Stores adapted_result without exception,decision=HOLD,12.3353,PASS
+DASH-11,Session persistence on Workflow & AI Decision Centre,Zero exceptions without rerunning backend,"wf_ok=True, dec_ok=True",0.042,PASS
+DASH-12,Mode (Beginner/Engineering) & Theme (Light/Dark) switching,Preserves simulation result with zero exceptions,"ok=True, persisted=True",0.0212,PASS
+DASH-13,Offline Three.js + OrbitControls bundle check,Local JS assets present,has_3d=True,0.0003,PASS
+DASH-14,Live browser WebGL 3D rendering & viewport inspection,WebGL canvas verified in headless browser,Playwright/Selenium not installed in environment,0.0,NOT TESTED

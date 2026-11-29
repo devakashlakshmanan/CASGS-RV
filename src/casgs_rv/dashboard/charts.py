@@ -29,6 +29,13 @@ BORDER_COLOR = "#E2E8F0"
 
 
 def style_chart(fig, height=400):
+    is_dark = st.session_state.get("ui_theme", "Light") == "Dark"
+    txt_col = "#F8FAFC" if is_dark else TEXT_MAIN
+    grid_col = "#263449" if is_dark else BORDER_COLOR
+    line_col = "#334155" if is_dark else "#CBD5E1"
+    tick_col = "#94A3B8" if is_dark else GRAY
+    hover_bg = "#111C2E" if is_dark else "#FFFFFF"
+
     fig.update_layout(
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
@@ -36,11 +43,11 @@ def style_chart(fig, height=400):
         font=dict(
             family="Inter, -apple-system, Segoe UI, sans-serif",
             size=11.5,
-            color=TEXT_MAIN
+            color=txt_col
         ),
         title=dict(
             x=0.01,
-            font=dict(size=14.5, weight="bold", color=TEXT_MAIN)
+            font=dict(size=14.5, weight="bold", color=txt_col)
         ),
         margin=dict(
             l=50,
@@ -53,36 +60,36 @@ def style_chart(fig, height=400):
             yanchor="bottom",
             y=1.02,
             x=0,
-            font=dict(color=TEXT_MAIN)
+            font=dict(color=txt_col)
         ),
         hovermode="x unified",
         hoverlabel=dict(
             namelength=-1,
-            bgcolor="#FFFFFF",
-            font=dict(color=TEXT_MAIN, family="Inter, sans-serif"),
-            bordercolor=BORDER_COLOR
+            bgcolor=hover_bg,
+            font=dict(color=txt_col, family="Inter, sans-serif"),
+            bordercolor=grid_col
         ),
         uirevision="casgs-chart"
     )
 
     fig.update_xaxes(
         showgrid=True,
-        gridcolor=BORDER_COLOR,
+        gridcolor=grid_col,
         zeroline=False,
         showline=True,
-        linecolor="#CBD5E1",
-        tickfont=dict(color=GRAY),
-        title_font=dict(color=TEXT_MAIN)
+        linecolor=line_col,
+        tickfont=dict(color=tick_col),
+        title_font=dict(color=txt_col)
     )
 
     fig.update_yaxes(
         showgrid=True,
-        gridcolor=BORDER_COLOR,
+        gridcolor=grid_col,
         zeroline=False,
         showline=True,
-        linecolor="#CBD5E1",
-        tickfont=dict(color=GRAY),
-        title_font=dict(color=TEXT_MAIN)
+        linecolor=line_col,
+        tickfont=dict(color=tick_col),
+        title_font=dict(color=txt_col)
     )
 
     return fig
@@ -542,4 +549,144 @@ def ablation_chart(df):
         )
     )
 
+    return fig
+
+
+
+def safe_region_3d_chart(
+    safe_gains,
+    unsafe_gains,
+    candidate=None,
+    kp_history=None,
+    ki_history=None,
+    mode="cost",
+    gp_surface=None,
+):
+    """
+    Interactive 3D Gain Region Visualization (Tasks 26-28).
+    X: Kp, Y: Ki, Z: Measured/Predicted Cost or GP Uncertainty.
+    Clearly separates empirical samples from GP surrogate surface.
+    """
+    is_dark = st.session_state.get("ui_theme", "Light") == "Dark"
+    txt_col = "#F8FAFC" if is_dark else TEXT_MAIN
+    grid_col = "#263449" if is_dark else "#CBD5E1"
+    bg_col = "rgba(17, 28, 46, 0.5)" if is_dark else "rgba(241, 245, 249, 0.6)"
+
+    fig = go.Figure()
+    z_label = "GP Uncertainty (log-std)" if mode == "uncertainty" else "Performance Cost"
+
+    # Optional read-only GP surrogate surface
+    if gp_surface is not None and gp_surface.get("kp_grid") is not None:
+        z_grid = gp_surface["unc_grid"] if mode == "uncertainty" else gp_surface["cost_grid"]
+        fig.add_trace(
+            go.Surface(
+                x=gp_surface["kp_grid"],
+                y=gp_surface["ki_grid"],
+                z=z_grid,
+                colorscale="Teal" if mode != "uncertainty" else "Amber",
+                opacity=0.38,
+                showscale=True,
+                name="GP Surrogate Surface (Not Formal Proof)",
+                colorbar=dict(title=z_label, len=0.6),
+                hovertemplate="Kp: %{x:.3f}<br>Ki: %{y:.1f}<br>GP: %{z:.3f}<extra>GP Surrogate</extra>",
+            )
+        )
+
+    if not unsafe_gains.empty and "mean_cost" in unsafe_gains.columns and mode != "uncertainty":
+        z_unsafe = np.clip(pd.to_numeric(unsafe_gains["mean_cost"], errors="coerce").fillna(1.0), 0.0, 20.0)
+        fig.add_trace(
+            go.Scatter3d(
+                x=unsafe_gains["kp"],
+                y=unsafe_gains["ki"],
+                z=z_unsafe,
+                mode="markers",
+                name="Known Unsafe Samples (Measured)",
+                marker=dict(color=RED, size=3.5, opacity=0.45),
+                hovertemplate="Unsafe Kp: %{x:.3f}<br>Ki: %{y:.1f}<br>Measured Cost: %{z:.3f}<extra></extra>",
+            )
+        )
+
+    if not safe_gains.empty:
+        if mode == "uncertainty" and gp_surface is not None:
+            z_safe = np.full(len(safe_gains), 0.05)
+        elif "mean_cost" in safe_gains.columns:
+            z_safe = pd.to_numeric(safe_gains["mean_cost"], errors="coerce").fillna(0.5)
+        else:
+            z_safe = np.zeros(len(safe_gains))
+
+        fig.add_trace(
+            go.Scatter3d(
+                x=safe_gains["kp"],
+                y=safe_gains["ki"],
+                z=z_safe,
+                mode="markers",
+                name="Verified Safe Samples (Empirical)",
+                marker=dict(color=TEAL, size=5.5, opacity=0.90),
+                hovertemplate="Safe Kp: %{x:.3f}<br>Ki: %{y:.1f}<br>Cost: %{z:.4f}<extra></extra>",
+            )
+        )
+
+    # Startup PI reference
+    z_start = 0.5
+    if not safe_gains.empty and "mean_cost" in safe_gains.columns:
+        z_start = float(pd.to_numeric(safe_gains["mean_cost"], errors="coerce").median())
+    fig.add_trace(
+        go.Scatter3d(
+            x=[STARTUP_KP],
+            y=[STARTUP_KI],
+            z=[z_start],
+            mode="markers",
+            name="Startup PI (Reference)",
+            marker=dict(color=BLUE, size=7, symbol="square"),
+            hovertemplate="Startup Kp: %{x:.4f}<br>Ki: %{y:.2f}<extra></extra>",
+        )
+    )
+
+    if candidate is not None:
+        kp = candidate.get("proposed_kp", candidate.get("kp"))
+        ki = candidate.get("proposed_ki", candidate.get("ki"))
+        z_cand = candidate.get("uncertainty_log") if mode == "uncertainty" else candidate.get("predicted_cost", z_start)
+        if kp is not None and ki is not None and pd.notna(kp) and pd.notna(ki):
+            fig.add_trace(
+                go.Scatter3d(
+                    x=[float(kp)],
+                    y=[float(ki)],
+                    z=[float(z_cand) if z_cand is not None and pd.notna(z_cand) else z_start],
+                    mode="markers",
+                    name="Proposed Candidate (GP Predicted)",
+                    marker=dict(color=AMBER, size=9, symbol="diamond"),
+                    hovertemplate="Candidate Kp: %{x:.4f}<br>Ki: %{y:.2f}<br>Z: %{z:.4f}<extra></extra>",
+                )
+            )
+
+    if kp_history and ki_history and len(kp_history) > 1:
+        # Plot unique gain steps along deployment trajectory
+        pts = [(kp_history[0], ki_history[0])]
+        for kpv, kiv in zip(kp_history, ki_history):
+            if abs(kpv - pts[-1][0]) > 1e-6 or abs(kiv - pts[-1][1]) > 1e-6:
+                pts.append((kpv, kiv))
+        if len(pts) > 1:
+            fig.add_trace(
+                go.Scatter3d(
+                    x=[p[0] for p in pts],
+                    y=[p[1] for p in pts],
+                    z=[z_start] * len(pts),
+                    mode="lines+markers",
+                    name="Actual Gain Deployment Trajectory",
+                    line=dict(color="#059669", width=5),
+                    marker=dict(color="#059669", size=4),
+                )
+            )
+
+    fig.update_layout(
+        title="Interactive 3D Gain Space (Empirical Samples & GP Surrogate)",
+        height=500,
+        margin=dict(l=0, r=0, t=45, b=0),
+        scene=dict(
+            xaxis=dict(title="Kp", gridcolor=grid_col, backgroundcolor=bg_col, color=txt_col),
+            yaxis=dict(title="Ki", gridcolor=grid_col, backgroundcolor=bg_col, color=txt_col),
+            zaxis=dict(title=z_label, gridcolor=grid_col, backgroundcolor=bg_col, color=txt_col),
+        ),
+        legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0, font=dict(color=txt_col)),
+    )
     return fig
