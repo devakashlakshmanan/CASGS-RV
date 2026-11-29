@@ -1,8 +1,8 @@
 {
-  "timestamp_utc": "2026-11-27T15:05:30.468250+00:00",
+  "timestamp_utc": "2026-11-29T16:07:56.258116+00:00",
   "classification": "CONDITIONALLY ACCEPTED \u2014 SOFTWARE POC",
-  "total_tests": 69,
-  "passed": 68,
+  "total_tests": 70,
+  "passed": 69,
   "failed": 0,
   "not_tested": 1,
   "checklist": [
