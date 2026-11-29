@@ -95,6 +95,15 @@ python -m streamlit run app.py
 - **Quick Validation:** `scripts\run_validation.bat --quick` (or `python scripts\run_final_validation.py --quick`)
 - **Full Validation:** `scripts\run_validation.bat --full` (or `python scripts\run_final_validation.py --full`)
 
+### Running with Docker (Cross-Platform)
+```bash
+# Build and launch the dashboard at http://localhost:8501
+docker compose up --build
+
+# Or run the validation suite inside the container
+docker compose --profile validate run --rm casgs-rv-validate
+```
+
 ## 9. Experimental Validation Summary (Verified)
 - **Comparative Benchmark (`216` runs):** 6 controllers × 36 scenarios (`12` scenarios × `3` seeds). CASGS-RV achieved a **91.67% safe-run rate (33/36)**, **9.62% paired IAE improvement** over Verified Startup PI across completed pairs (`32.1%` in deployed runs), **76.58% fewer constraint violations**, and **50.60% lower worst voltage deviation** than Unfiltered GP.
 - **Autonomous Approval:** `3` genuine approval scenarios out of `12` evaluated (`9` successful subsequent offline deployments; `9` HOLD decisions preserving safe startup gains).

@@ -1,0 +1,16 @@
+.venv/
+.venv_validation/
+.git/
+.github/
+__pycache__/
+*.py[cod]
+*.zip
+*.log
+scratch/
+final_validation/
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,19 @@
+services:
+  casgs-rv:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: casgs-rv:1.0.0
+    container_name: casgs-rv-dashboard
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+
+  casgs-rv-validate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: casgs-rv:1.0.0
+    container_name: casgs-rv-validation
+    profiles: ["validate"]
+    command: ["python", "scripts/run_final_validation.py", "--quick"]
