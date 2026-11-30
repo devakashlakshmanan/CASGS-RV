@@ -89,6 +89,9 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python -m pip check
 python -m streamlit run app.py
+
+cd CASGS-RV
+.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
 ### Running Simulations & Validation

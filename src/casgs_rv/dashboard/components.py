@@ -23,41 +23,132 @@ def number(value, digits=2):
     return "N/A"
 
 
-def load_styles():
+def load_styles(is_landing: bool = False, transition_key: int = 0):
     css_path = ROOT / "assets" / "styles.css"
     css = css_path.read_text(encoding="utf-8") if css_path.exists() else ""
     if st.session_state.get("ui_theme", "Light") == "Dark":
         css += """
         :root {
-            --casgs-primary: #14B8A6;
-            --casgs-bg: #080F1C;
-            --casgs-surface: #111C2E;
-            --casgs-surface-raised: #17243A;
-            --casgs-border: #263449;
-            --casgs-border-subtle: #1E293B;
-            --casgs-text: #F8FAFC;
-            --casgs-muted: #94A3B8;
+            --casgs-primary: #E06D44;
+            --casgs-secondary: #9B9B9B;
+            --casgs-bg: #000000;
+            --casgs-surface: #181818;
+            --casgs-surface-raised: #1F1F1F;
+            --casgs-border: #272727;
+            --casgs-border-subtle: #313131;
+            --casgs-text: #F4F1EA;
+            --casgs-muted: #9B9B9B;
         }
         .stApp, [data-testid="stAppViewContainer"] {
-            background-color: #080F1C !important;
-            color: #F8FAFC !important;
+            background-color: #000000 !important;
+            color: #F4F1EA !important;
         }
         [data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {
-            background-color: #111C2E !important;
-            border-right-color: #263449 !important;
+            background-color: #181818 !important;
+            border-right-color: #272727 !important;
         }
         .casgs-page-header, .casgs-card, .telemetry-card, .gate-card, .replay-cell,
+        .lp-schematic-card, .lp-card, .lp-proof-line, .lp-drawer-panel, .lp-top-banner,
         [data-testid="stPlotlyChart"], [data-testid="stForm"], [data-testid="stDataFrame"] {
-            background: #111C2E !important;
-            border-color: #263449 !important;
-            color: #F8FAFC !important;
+            background: #181818 !important;
+            border-color: #272727 !important;
+            color: #F4F1EA !important;
         }
-        .sidebar-spec-panel, .sidebar-theme-guide {
-            background: #0F172A !important;
-            border-color: #263449 !important;
+        .sidebar-spec-panel, .sidebar-theme-guide,
+        .lp-schematic-row, .lp-icon-box, .lp-nav-pill {
+            background: #1F1F1F !important;
+            border-color: #313131 !important;
         }
-        .sidebar-spec-row { border-bottom-color: #1E293B !important; }
-        .status-indicator { color: #F8FAFC !important; }
+        .lp-nav {
+            background: rgba(24, 24, 24, 0.88) !important;
+            border-color: #313131 !important;
+        }
+        .lp-hero-heading {
+            background: linear-gradient(90deg, #FFFFFF 0%, #9B9B9B 100%) !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            color: transparent !important;
+        }
+        .lp-section, .lp-schematic-header { border-color: #272727 !important; }
+        .sidebar-spec-row { border-bottom-color: #272727 !important; }
+        .status-indicator { color: #F4F1EA !important; }
+        .stButton > button[kind="secondary"],
+        [data-testid="stBaseButton-secondary"] {
+            background-color: #1F1F1F !important;
+            color: #F4F1EA !important;
+            border: 1px solid #313131 !important;
+        }
+        .stButton > button[kind="secondary"]:hover,
+        [data-testid="stBaseButton-secondary"]:hover {
+            background-color: #272727 !important;
+            border-color: #E06D44 !important;
+            color: #E06D44 !important;
+        }
+        """
+    css += """
+    [data-testid="stAppDeployButton"],
+    .stDeployButton {
+        display: none !important;
+    }
+    """
+    if is_landing:
+        css += """
+        [data-testid="stSidebar"],
+        [data-testid="collapsedControl"],
+        [data-testid="stSidebarCollapsedControl"],
+        [data-testid="stHeader"],
+        [data-testid="stToolbar"] {
+            display: none !important;
+            width: 0 !important;
+            min-width: 0 !important;
+            height: 0 !important;
+        }
+        [data-testid="stMain"] .block-container {
+            max-width: 1140px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            padding-top: 1.5rem !important;
+        }
+        .stApp,
+        .stApp * {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            user-select: none !important;
+        }
+        .lp-card, .lp-card *,
+        .lp-schematic-card, .lp-schematic-card *,
+        .lp-proof-line, .lp-proof-line *,
+        .lp-drawer-panel, .lp-drawer-panel *,
+        [data-testid="stExpanderDetails"], [data-testid="stExpanderDetails"] *,
+        [data-testid="stDataFrame"], [data-testid="stDataFrame"] *,
+        input, textarea {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            user-select: text !important;
+        }
+        """
+    if transition_key > 0:
+        anim_name = f"casgsPageSlide_{transition_key}"
+        css += f"""
+        @keyframes {anim_name} {{
+            0% {{
+                opacity: 0;
+                transform: translate3d(36px, 0, 0) scale(0.99);
+            }}
+            100% {{
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }}
+        }}
+        [data-testid="stMain"] .block-container {{
+            animation: {anim_name} 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }}
+        @media (prefers-reduced-motion: reduce) {{
+            [data-testid="stMain"] .block-container {{
+                animation: none !important;
+                transform: none !important;
+            }}
+        }}
         """
     st.html(f"<style>{css}</style>")
 
@@ -65,9 +156,13 @@ def load_styles():
 def brand():
     st.html("""
         <div class="casgs-brand">
-            <div class="casgs-logo-icon">⚡</div>
+            <div class="casgs-logo-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
+                    <path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"></path>
+                </svg>
+            </div>
             <div class="casgs-brand-text">
-                <span class="casgs-brand-title">CASGS-RV</span>
+                <span class="casgs-brand-title">CASGS RV</span>
                 <span class="casgs-brand-subtitle">INTELLIGENT CONTROL</span>
             </div>
         </div>
@@ -328,7 +423,7 @@ def section_heading(title, description=""):
 
 def dashboard_footer():
     st.markdown("""
-        <div style="margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--casgs-border); text-align: center; font-size: 11px; color: var(--casgs-muted);">
-            CASGS-RV • Certainty-Aware Replay-Verified Safe Gain Tuning • Offline Simulation Research Prototype • Not Certified for Physical Hardware
+        <div style="margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--casgs-border); text-align: center; font-size: 12px; line-height: 16px; color: var(--casgs-muted);">
+            CASGS RV · Certainty Aware Replay Verified Safe Gain Tuning · Offline Simulation Research Prototype · Not Certified for Physical Hardware
         </div>
     """, unsafe_allow_html=True)
