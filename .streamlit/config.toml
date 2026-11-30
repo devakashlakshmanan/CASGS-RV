@@ -1,27 +1,27 @@
 [theme]
 base = "light"
-primaryColor = "#0D9488"
-backgroundColor = "#F1F5F9"
+primaryColor = "#C84B31"
+backgroundColor = "#F4F1EA"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#0F172A"
-borderColor = "#E2E8F0"
+textColor = "#141413"
+borderColor = "#DDD6CA"
 showWidgetBorder = true
 font = "sans serif"
 
 [theme.light]
-primaryColor = "#0D9488"
-backgroundColor = "#F1F5F9"
+primaryColor = "#C84B31"
+backgroundColor = "#F4F1EA"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#0F172A"
-borderColor = "#E2E8F0"
+textColor = "#141413"
+borderColor = "#DDD6CA"
 showWidgetBorder = true
 
 [theme.dark]
-primaryColor = "#00D4C8"
-backgroundColor = "#080F1C"
-secondaryBackgroundColor = "#111C2E"
-textColor = "#F8FAFC"
-borderColor = "#263449"
+primaryColor = "#E06D44"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#181818"
+textColor = "#F4F1EA"
+borderColor = "#272727"
 showWidgetBorder = true
 
 [server]
@@ -31,4 +31,4 @@ headless = true
 gatherUsageStats = false
 
 [client]
-toolbarMode = "auto"
+toolbarMode = "minimal"

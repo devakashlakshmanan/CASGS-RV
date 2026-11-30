@@ -1,7 +1,7 @@
 import streamlit as st
 from casgs_rv.dashboard.components import brand
 
-PAGES = {
+LAB_PAGES = {
     "Home & Getting Started": {"title": "Home & Getting Started", "icon": "🏠"},
     "Interactive 3D Control Laboratory": {"title": "3D Control Laboratory", "icon": "⚡"},
     "Step-by-Step AI Workflow": {"title": "Step-by-Step Workflow", "icon": "🔄"},
@@ -12,10 +12,23 @@ PAGES = {
     "Guided Jury Demonstration": {"title": "Guided Jury Demo", "icon": "🎯"},
 }
 
+PAGES = {
+    "Overview & Landing": {"title": "Overview & Landing", "icon": "◈"},
+    **LAB_PAGES,
+}
+
 
 def render_sidebar():
+    cur_page = st.session_state.get("active_page", "Overview & Landing")
+    if cur_page == "Overview & Landing":
+        return "Overview & Landing"
+
     with st.sidebar:
         brand()
+
+        if st.button("← Back to Landing", use_container_width=True, key="sidebar_back_landing"):
+            st.session_state.active_page = "Overview & Landing"
+            st.rerun()
 
         # Persistent Experience Mode & Theme Controls (Tasks 5 & 8)
         c_mode, c_theme = st.columns(2)
@@ -34,14 +47,13 @@ def render_sidebar():
                 ["Light", "Dark"],
                 index=0 if st.session_state.get("ui_theme", "Light") == "Light" else 1,
                 key="ui_theme_select",
-                help="Default Light Industrial theme or optional Dark Engineering Laboratory.",
+                help="Warm Alabaster Light theme or Carbon Dark Engineering Laboratory.",
             )
             st.session_state.ui_theme = theme
 
         st.markdown('<div class="sidebar-nav-label">Laboratory Navigation</div>', unsafe_allow_html=True)
 
-        page_keys = list(PAGES.keys())
-        cur_page = st.session_state.get("active_page", page_keys[0])
+        page_keys = list(LAB_PAGES.keys())
         if cur_page not in page_keys:
             cur_page = page_keys[0]
 
@@ -49,7 +61,7 @@ def render_sidebar():
             "Dashboard Navigation",
             page_keys,
             index=page_keys.index(cur_page),
-            format_func=lambda k: f"{PAGES[k]['icon']}  {PAGES[k]['title']}",
+            format_func=lambda k: f"{LAB_PAGES[k]['icon']}  {LAB_PAGES[k]['title']}",
             label_visibility="collapsed",
             key="platform_nav_radio",
         )
