@@ -9,58 +9,33 @@ if str(SRC_DIR) not in sys.path:
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from casgs_rv.dashboard.components import load_styles, dashboard_footer
+from casgs_rv.dashboard.components import dashboard_footer, load_styles
 from casgs_rv.dashboard.navigation import render_sidebar
+from casgs_rv.dashboard.services.state_manager import init_session_state
 from casgs_rv.dashboard.views import (
-    render_landing_page,
-    render_home_page,
-    render_lab3d_page,
-    render_workflow_page,
     render_decision_centre_page,
-    render_safety_lab_page,
-    render_benchmark_page,
-    render_model_validation_page,
+    render_home_page,
     render_jury_demo_page,
+    render_lab3d_page,
+    render_model_validation_page,
+    render_benchmark_page,
+    render_safety_lab_page,
+    render_workflow_page,
 )
 
-
-# ==========================================
-# PAGE CONFIGURATION & INITIALIZATION
-# ==========================================
-
-if "active_page" not in st.session_state:
-    st.session_state.active_page = "Overview & Landing"
-
-is_landing_init = st.session_state.active_page == "Overview & Landing"
 
 st.set_page_config(
-    page_title="CASGS RV | Certainty Aware Safe Gain Tuning",
+    page_title="CASGS-RV | 3D EV Charging & AI Control Laboratory",
     page_icon="⚡",
     layout="wide",
-    initial_sidebar_state="collapsed" if is_landing_init else "expanded",
+    initial_sidebar_state="expanded",
 )
 
-# Render compact branded navigation sidebar (hidden when on Landing Page)
+init_session_state()
 page = render_sidebar()
+load_styles()
 
-# Track page transitions for 3D perspective entrance animation
-if st.session_state.get("_prev_page") != page:
-    st.session_state._prev_page = page
-    st.session_state._transition_key = st.session_state.get("_transition_key", 0) + 1
-
-load_styles(
-    is_landing=(page == "Overview & Landing"),
-    transition_key=st.session_state.get("_transition_key", 1),
-)
-
-
-# ==========================================
-# PAGE ROUTER
-# ==========================================
-
-if page == "Overview & Landing":
-    render_landing_page()
-elif page == "Home & Getting Started":
+if page == "Home & Getting Started":
     render_home_page()
 elif page == "Interactive 3D Control Laboratory":
     render_lab3d_page()
@@ -77,10 +52,4 @@ elif page == "Model Validation":
 elif page == "Guided Jury Demonstration":
     render_jury_demo_page()
 
-
-# ==========================================
-# APPLICATION FOOTER
-# ==========================================
-
-if page != "Overview & Landing":
-    dashboard_footer()
+dashboard_footer()
