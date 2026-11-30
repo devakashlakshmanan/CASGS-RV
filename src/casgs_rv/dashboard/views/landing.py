@@ -1,5 +1,7 @@
 """Landing Page: Standalone industrial overview with slide-open navigation drawer."""
 import html
+import json
+from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -18,35 +20,35 @@ from casgs_rv.core.config import (
 from casgs_rv.dashboard.navigation import LAB_PAGES
 
 
-# Inline Phosphor Icons (no Material Icons, no generic emoji clutter)
-ICON_SHIELD = (
-    '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256">'
-    '<path d="M208,40H48A16,16,0,0,0,32,56v58.77c0,89.49,75.76,119.3,91.21,124.4a15.32,15.32,0,0,0,9.58,0C148.24,234.07,224,204.26,224,114.77V56A16,16,0,0,0,208,40Zm0,74.77c0,78.22-64.79,104.06-80,109.16-15.21-5.1-80-30.94-80-109.16V56H208ZM88.34,136.34a8,8,0,0,1,11.32-11.32L112,137.37l44.34-44.35a8,8,0,0,1,11.32,11.32l-50,50a8,8,0,0,1-11.32,0Z"></path>'
-    "</svg>"
+def _svg_icon(path_d: str, size: int = 20, color: str = "#15803D") -> str:
+    c = color.replace("#", "%23")
+    return (
+        f'<img src="data:image/svg+xml;utf8,'
+        f'<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'{size}\' height=\'{size}\' fill=\'{c}\' viewBox=\'0 0 256 256\'>'
+        f'<path d=\'{path_d}\'/></svg>" width="{size}" height="{size}" alt="" style="display:block;" />'
+    )
+
+
+# Inline Phosphor Icons rendered via SVG data URI (immune to HTML sanitizer stripping)
+ICON_SHIELD = _svg_icon(
+    "M208,40H48A16,16,0,0,0,32,56v58.77c0,89.49,75.76,119.3,91.21,124.4a15.32,15.32,0,0,0,9.58,0C148.24,234.07,224,204.26,224,114.77V56A16,16,0,0,0,208,40Zm0,74.77c0,78.22-64.79,104.06-80,109.16-15.21-5.1-80-30.94-80-109.16V56H208ZM88.34,136.34a8,8,0,0,1,11.32-11.32L112,137.37l44.34-44.35a8,8,0,0,1,11.32,11.32l-50,50a8,8,0,0,1-11.32,0Z"
 )
 
-ICON_PULSE = (
-    '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256">'
-    '<path d="M240,128a8,8,0,0,1-8,8H196.94l-29.8,74.49a8,8,0,0,1-14.92-.16L104.24,69.67,79.42,131.6A8,8,0,0,1,72,136H24a8,8,0,0,1,0-16H66.58L97.14,43.6a8,8,0,0,1,14.92.16L160,184.45l24.41-61a8,8,0,0,1,7.42-5H232A8,8,0,0,1,240,128Z"></path>'
-    "</svg>"
+ICON_PULSE = _svg_icon(
+    "M240,128a8,8,0,0,1-8,8H196.94l-29.8,74.49a8,8,0,0,1-14.92-.16L104.24,69.67,79.42,131.6A8,8,0,0,1,72,136H24a8,8,0,0,1,0-16H66.58L97.14,43.6a8,8,0,0,1,14.92.16L160,184.45l24.41-61a8,8,0,0,1,7.42-5H232A8,8,0,0,1,240,128Z"
 )
 
-ICON_CPU = (
-    '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256">'
-    '<path d="M232,120h-16V96h16a8,8,0,0,0,0-16H216V56a16,16,0,0,0-16-16H176V24a8,8,0,0,0-16,0V40H136V24a8,8,0,0,0-16,0V40H96V24a8,8,0,0,0-16,0V40H56A16,16,0,0,0,40,56V80H24a8,8,0,0,0,0,16H40v24H24a8,8,0,0,0,0,16H40v24H24a8,8,0,0,0,0,16H40v24a16,16,0,0,0,16,16H80v16a8,8,0,0,0,16,0V216h24v16a8,8,0,0,0,16,0V216h24v16a8,8,0,0,0,16,0V216h24a16,16,0,0,0,16-16V176h16a8,8,0,0,0,0-16H216V136h16a8,8,0,0,0,0-16Zm-32,80H56V56H200ZM160,96v64H96V96Zm-16,16H112v32h32Z"></path>'
-    "</svg>"
+ICON_CPU = _svg_icon(
+    "M232,120h-16V96h16a8,8,0,0,0,0-16H216V56a16,16,0,0,0-16-16H176V24a8,8,0,0,0-16,0V40H136V24a8,8,0,0,0-16,0V40H96V24a8,8,0,0,0-16,0V40H56A16,16,0,0,0,40,56V80H24a8,8,0,0,0,0,16H40v24H24a8,8,0,0,0,0,16H40v24H24a8,8,0,0,0,0,16H40v24a16,16,0,0,0,16,16H80v16a8,8,0,0,0,16,0V216h24v16a8,8,0,0,0,16,0V216h24v16a8,8,0,0,0,16,0V216h24a16,16,0,0,0,16-16V176h16a8,8,0,0,0,0-16H216V136h16a8,8,0,0,0,0-16Zm-32,80H56V56H200ZM160,96v64H96V96Zm-16,16H112v32h32Z"
 )
 
-ICON_BRANCH = (
-    '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256">'
-    '<path d="M216,64a32,32,0,1,0-40,31v17a8,8,0,0,1-8,8H88a24,24,0,0,0-16,6.14V95a32,32,0,1,0-16,0v66a32,32,0,1,0,16,0V144a8,8,0,0,1,8-8h88a24,24,0,0,0,24-24V95A32,32,0,0,0,216,64ZM64,48A16,16,0,1,1,48,64,16,16,0,0,1,64,48Zm0,160a16,16,0,1,1,16-16A16,16,0,0,1,64,208ZM184,80a16,16,0,1,1,16-16A16,16,0,0,1,184,80Z"></path>'
-    "</svg>"
+ICON_BRANCH = _svg_icon(
+    "M216,64a32,32,0,1,0-40,31v17a8,8,0,0,1-8,8H88a24,24,0,0,0-16,6.14V95a32,32,0,1,0-16,0v66a32,32,0,1,0,16,0V144a8,8,0,0,1,8-8h88a24,24,0,0,0,24-24V95A32,32,0,0,0,216,64ZM64,48A16,16,0,1,1,48,64,16,16,0,0,1,64,48Zm0,160a16,16,0,1,1,16-16A16,16,0,0,1,64,208ZM184,80a16,16,0,1,1,16-16A16,16,0,0,1,184,80Z"
 )
 
-ICON_BOLT = (
-    '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256">'
-    '<path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"></path>'
-    "</svg>"
+ICON_BOLT = _svg_icon(
+    "M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z",
+    size=18,
 )
 
 
@@ -57,55 +59,38 @@ def _navigate(target_page: str):
 
 
 def _render_slide_navigation():
-    """Top anchored banner + floating bar separated from lab sidebar, with a slide-open drawer."""
+    """Single unified top navigation bar with slide-open laboratory drawer."""
     nav_open = st.session_state.get("lp_nav_open", False)
-    cur_theme = st.session_state.get("ui_theme", "Light")
 
-    st.html(f"""
-    <div class="lp-top-banner" id="top">
-        <div style="display: flex; align-items: center; gap: 12px;">
-            <span class="status-dot"></span>
-            <span class="caption-3 mono" style="color: var(--casgs-text);">CASGS RV · CONTROL PLATFORM</span>
-        </div>
-        <div style="display: flex; align-items: center; gap: 24px;">
-            <span class="caption-4 mono" style="color: var(--casgs-muted);">30 kW · 800 V DC LINK</span>
-            <span class="caption-4 mono" style="color: var(--casgs-primary);">0.1 ms LOOP</span>
-        </div>
-    </div>
-    """)
-
-    c_brand, c_links, c_theme, c_toggle = st.columns([1.4, 2.8, 0.9, 1.3], vertical_alignment="center")
+    c_brand, c_links, c_toggle = st.columns([1.8, 3.2, 1.2], vertical_alignment="center")
 
     with c_brand:
         st.html(f"""
-        <div class="lp-nav-brand">
+        <div class="lp-nav-brand" id="top">
             <span style="color: var(--casgs-primary); display: inline-flex;">{ICON_BOLT}</span>
             <span class="title-3" style="color: var(--casgs-text);">CASGS RV</span>
-            <span class="lp-nav-pill caption-4">Overview</span>
+            <span class="lp-nav-pill caption-4">Control Platform</span>
         </div>
         """)
 
     with c_links:
         st.html("""
         <div class="lp-nav-links" style="justify-content: center;">
-            <a class="lp-nav-link caption-1" href="#problem">Problem</a>
-            <a class="lp-nav-link caption-1" href="#how-it-works">How it works</a>
-            <a class="lp-nav-link caption-1" href="#proof">Benchmark</a>
+            <a class="lp-nav-link caption-1" href="#problem">Architecture</a>
+            <a class="lp-nav-link caption-1" href="#benefits">Safeguards</a>
+            <a class="lp-nav-link caption-1" href="#how-it-works">Workflow</a>
+            <a class="lp-nav-link caption-1" href="#proof">Live Status</a>
             <a class="lp-nav-link caption-1" href="#faq">FAQ</a>
         </div>
         """)
 
-    with c_theme:
-        next_theme = "Dark" if cur_theme == "Light" else "Light"
-        if st.button(f"{next_theme} mode", key="lp_theme_btn", use_container_width=True):
-            st.session_state.ui_theme = next_theme
-            st.rerun()
-
     with c_toggle:
-        btn_label = "Close menu" if nav_open else "Open menu"
-        if st.button(btn_label, key="lp_nav_toggle", type="secondary", use_container_width=True):
+        btn_label = "✕ Close menu" if nav_open else "☰ Open menu"
+        if st.button(btn_label, key="lp_nav_toggle", type="primary", use_container_width=True):
             st.session_state.lp_nav_open = not nav_open
             st.rerun()
+
+    st.html('<div style="height: 1px; background: var(--casgs-border); margin: 12px 0 8px 0;"></div>')
 
     if st.session_state.get("lp_nav_open", False):
         st.html("""
@@ -126,12 +111,12 @@ def _render_slide_navigation():
                     _navigate(key)
 
 
-def _render_tagline_reveal(is_dark: bool):
+def _render_tagline_reveal(is_dark: bool = False):
     """Mandatory B11 tagline reveal section using IntersectionObserver."""
-    base_color = "#F4F1EA" if is_dark else "#141413"
-    muted_rgba = "rgba(244, 241, 234, 0.28)" if is_dark else "rgba(20, 20, 19, 0.26)"
-    bg_color = "#000000" if is_dark else "#F4F1EA"
-    border_color = "#272727" if is_dark else "#DDD6CA"
+    base_color = "#0B2B1A"
+    muted_rgba = "rgba(11, 43, 26, 0.28)"
+    bg_color = "#F6FBF7"
+    border_color = "#D3EBDD"
 
     lines = [
         "AI proposes candidate gains.",
@@ -249,6 +234,46 @@ def _render_tagline_reveal(is_dark: bool):
     </html>
     """
     components.html(reveal_html, height=270, scrolling=False)
+
+
+def _render_3d_charger_viewer():
+    """Embed the standalone Three.js Inside-View Charger Explorer (no CDN)."""
+    root_dir = Path(__file__).resolve().parents[4]
+    bundle_path = root_dir / "viewer" / "viewer.bundle.js"
+    data_path = root_dir / "viewer" / "data.json"
+    if not bundle_path.exists() or not data_path.exists():
+        return
+    bundle_js = bundle_path.read_text(encoding="utf-8").replace("</script>", "<\\/script>")
+    data_json = data_path.read_text(encoding="utf-8").replace("</script>", "<\\/script>")
+    viewer_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>html, body {{ margin: 0; padding: 0; background: #F6FBF7; overflow: hidden; }}</style>
+</head>
+<body>
+  <div id="casgs-viewer-embed"></div>
+  <script>{bundle_js}</script>
+  <script>
+    (function() {{
+      var bundle = {data_json};
+      var def = bundle.defaultScenario || Object.keys(bundle.scenarios)[0];
+      if (window.CASGSScene) {{
+        window.CASGSScene.init("casgs-viewer-embed", bundle.scenarios[def], {{ scenarios: bundle.scenarios }});
+      }}
+    }})();
+  </script>
+</body>
+</html>"""
+    st.html("""
+    <section class="lp-section" id="explorer-3d" style="padding-bottom: 16px;">
+        <div class="lp-section-header" style="margin-bottom: 16px;">
+            <div class="caption-3" style="color: var(--casgs-primary); text-transform: uppercase; margin-bottom: 8px;">Interactive 3D Hardware & Inside View</div>
+            <h2 class="heading-3" style="color: var(--casgs-text);">Explore every module inside the 30 kW charger</h2>
+        </div>
+    </section>
+    """)
+    components.html(viewer_html, height=710, scrolling=False)
 
 
 def render_landing_page():
@@ -373,7 +398,7 @@ def render_landing_page():
     # MANDATORY TAGLINE REVEAL SECTION (B11)
     _render_tagline_reveal(is_dark)
 
-    # BENEFITS SECTION (Architecture safeguards grounded in live config.py)
+    # BENEFITS SECTION (Capability-focused, no redundant static number tiles)
     st.html(f"""
     <section class="lp-section" id="benefits">
         <div class="lp-section-header">
@@ -383,34 +408,30 @@ def render_landing_page():
         <div class="lp-grid-4">
             <div class="lp-card">
                 <div class="lp-icon-box">{ICON_SHIELD}</div>
-                <div class="caption-3" style="color: var(--casgs-muted);">Rated Envelope</div>
-                <div class="heading-4 mono lp-metric-val">{P_RATED / 1000:g} kW</div>
-                <p class="body-6" style="color: var(--casgs-muted);">
-                    Regulates {V_REF:g} V DC link across {C_NOMINAL * 1000:g} mF nominal capacitance within ±{I_MAX:g} A.
-                </p>
-            </div>
-            <div class="lp-card">
-                <div class="lp-icon-box">{ICON_PULSE}</div>
-                <div class="caption-3" style="color: var(--casgs-muted);">Voltage Protection</div>
-                <div class="heading-4 mono lp-metric-val">{V_MIN:g}–{V_MAX:g} V</div>
-                <p class="body-6" style="color: var(--casgs-muted);">
-                    Continuous soft band monitoring with deterministic trip protection at {V_TRIP_MIN:g} to {V_TRIP_MAX:g} V.
+                <div class="title-3" style="color: var(--casgs-text); margin-bottom: 8px;">Empirical Safe Region</div>
+                <p class="body-6" style="color: var(--casgs-muted); margin: 0;">
+                    Gate 1 screens every AI gain proposal against validated safe and unsafe gain boundaries before evaluation continues.
                 </p>
             </div>
             <div class="lp-card">
                 <div class="lp-icon-box">{ICON_CPU}</div>
-                <div class="caption-3" style="color: var(--casgs-muted);">Certainty Floor</div>
-                <div class="heading-4 mono lp-metric-val">>= {GATE2_CERTAINTY_THRESHOLD:.2f}</div>
-                <p class="body-6" style="color: var(--casgs-muted);">
-                    Gate 2 blocks low confidence GP recommendations and falls back to HOLD automatically.
+                <div class="title-3" style="color: var(--casgs-text); margin-bottom: 8px;">Epistemic Certainty</div>
+                <p class="body-6" style="color: var(--casgs-muted); margin: 0;">
+                    Gate 2 scores GP uncertainty, region margin, and sensor health, issuing an automatic HOLD when confidence is low.
+                </p>
+            </div>
+            <div class="lp-card">
+                <div class="lp-icon-box">{ICON_PULSE}</div>
+                <div class="title-3" style="color: var(--casgs-text); margin-bottom: 8px;">Digital Twin Replay</div>
+                <p class="body-6" style="color: var(--casgs-muted); margin: 0;">
+                    Gate 3 tests candidate gains on an RLS calibrated twin across capacitance and noise perturbations prior to approval.
                 </p>
             </div>
             <div class="lp-card">
                 <div class="lp-icon-box">{ICON_BRANCH}</div>
-                <div class="caption-3" style="color: var(--casgs-muted);">Inner Loop Cadence</div>
-                <div class="heading-4 mono lp-metric-val">{DT * 1000:.1f} ms</div>
-                <p class="body-6" style="color: var(--casgs-muted);">
-                    Deterministic PI execution separated from slow supervisory AI candidate verification.
+                <div class="title-3" style="color: var(--casgs-text); margin-bottom: 8px;">Bumpless Transfer</div>
+                <p class="body-6" style="color: var(--casgs-muted); margin: 0;">
+                    Approved gains ramp in with integrator alignment while runtime monitors enforce immediate rollback on oscillation.
                 </p>
             </div>
         </div>
@@ -558,6 +579,9 @@ def render_landing_page():
 
     if st.button("Launch Control Lab", type="primary", key="lp_final_cta"):
         _navigate("Interactive 3D Control Laboratory")
+
+    # 3D CHARGER INSIDE VIEW SECTION (at the end of the landing page)
+    _render_3d_charger_viewer()
 
     # FOOTER
     st.html("""

@@ -1,0 +1,468 @@
+{
+  "total_triangles": 3392,
+  "part_count": 42,
+  "parts": [
+    {
+      "name": "CHG_Cable",
+      "role": "cable",
+      "explode_dir": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "explode_dist": 0.4,
+      "triangles": 864
+    },
+    {
+      "name": "CHG_CableHolster",
+      "role": "cable",
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_dist": 0.55,
+      "triangles": 12
+    },
+    {
+      "name": "CHG_Connector_CCS",
+      "role": "cable",
+      "explode_dir": [
+        0.0,
+        0.3,
+        1.0
+      ],
+      "explode_dist": 0.55,
+      "triangles": 112
+    },
+    {
+      "name": "CHG_Display",
+      "role": "shell",
+      "explode_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "explode_dist": 0.85,
+      "triangles": 12
+    },
+    {
+      "name": "CHG_Door",
+      "role": "shell",
+      "explode_dir": [
+        -1.0,
+        0.0,
+        1.0
+      ],
+      "explode_dist": 0.95,
+      "triangles": 12
+    },
+    {
+      "name": "CHG_EStop",
+      "role": "shell",
+      "explode_dir": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "explode_dist": 0.75,
+      "triangles": 92
+    },
+    {
+      "name": "CHG_Plinth",
+      "role": "shell",
+      "explode_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "explode_dist": 0.35,
+      "triangles": 12
+    },
+    {
+      "name": "CHG_RFIDReader",
+      "role": "shell",
+      "explode_dir": [
+        -0.5,
+        0.0,
+        1.0
+      ],
+      "explode_dist": 0.75,
+      "triangles": 12
+    },
+    {
+      "name": "CHG_Shell",
+      "role": "shell",
+      "explode_dir": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_dist": 0.75,
+      "triangles": 60
+    },
+    {
+      "name": "CHG_StatusLEDBar",
+      "role": "shell",
+      "explode_dir": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "explode_dist": 0.75,
+      "triangles": 12
+    },
+    {
+      "name": "CHG_VentLouvers",
+      "role": "shell",
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_dist": 0.65,
+      "triangles": 84
+    },
+    {
+      "name": "EV_BatteryModule_1",
+      "role": "battery",
+      "explode_dir": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "explode_dist": 0.55,
+      "triangles": 12
+    },
+    {
+      "name": "EV_BatteryModule_2",
+      "role": "battery",
+      "explode_dir": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "explode_dist": 0.55,
+      "triangles": 12
+    },
+    {
+      "name": "EV_BatteryModule_3",
+      "role": "battery",
+      "explode_dir": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "explode_dist": 0.55,
+      "triangles": 12
+    },
+    {
+      "name": "EV_BatteryModule_4",
+      "role": "battery",
+      "explode_dir": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "explode_dist": 0.55,
+      "triangles": 12
+    },
+    {
+      "name": "EV_BatteryPack",
+      "role": "battery",
+      "explode_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "explode_dist": 0.6,
+      "triangles": 12
+    },
+    {
+      "name": "EV_Body",
+      "role": "battery",
+      "explode_dir": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_dist": 0.7,
+      "triangles": 24
+    },
+    {
+      "name": "EV_ChargePort",
+      "role": "battery",
+      "explode_dir": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "explode_dist": 0.65,
+      "triangles": 12
+    },
+    {
+      "name": "EV_Wheel_FL",
+      "role": "battery",
+      "explode_dir": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "explode_dist": 0.55,
+      "triangles": 184
+    },
+    {
+      "name": "EV_Wheel_FR",
+      "role": "battery",
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_dist": 0.55,
+      "triangles": 184
+    },
+    {
+      "name": "EV_Wheel_RL",
+      "role": "battery",
+      "explode_dir": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "explode_dist": 0.55,
+      "triangles": 184
+    },
+    {
+      "name": "EV_Wheel_RR",
+      "role": "battery",
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_dist": 0.55,
+      "triangles": 184
+    },
+    {
+      "name": "GRID_Pole",
+      "role": "grid",
+      "explode_dir": [
+        -1.0,
+        1.0,
+        0.0
+      ],
+      "explode_dist": 0.7,
+      "triangles": 60
+    },
+    {
+      "name": "GRID_Transformer",
+      "role": "grid",
+      "explode_dir": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "explode_dist": 0.65,
+      "triangles": 240
+    },
+    {
+      "name": "INT_ACDC_Module",
+      "role": "acdc",
+      "explode_dir": [
+        -1.0,
+        0.0,
+        0.4
+      ],
+      "explode_dist": 1.05,
+      "triangles": 12
+    },
+    {
+      "name": "INT_ACInputTerminal",
+      "role": "acdc",
+      "explode_dir": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "explode_dist": 0.85,
+      "triangles": 12
+    },
+    {
+      "name": "INT_Breaker",
+      "role": "acdc",
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_dist": 0.85,
+      "triangles": 12
+    },
+    {
+      "name": "INT_Busbars",
+      "role": "dclink",
+      "explode_dir": [
+        -1.0,
+        0.0,
+        0.5
+      ],
+      "explode_dist": 0.95,
+      "triangles": 12
+    },
+    {
+      "name": "INT_Contactors",
+      "role": "dcdc",
+      "explode_dir": [
+        1.0,
+        -0.2,
+        0.5
+      ],
+      "explode_dist": 0.9,
+      "triangles": 12
+    },
+    {
+      "name": "INT_Controller_PCB",
+      "role": "controller",
+      "explode_dir": [
+        -0.5,
+        0.5,
+        1.0
+      ],
+      "explode_dist": 1.1,
+      "triangles": 12
+    },
+    {
+      "name": "INT_DCDC_Module",
+      "role": "dcdc",
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.4
+      ],
+      "explode_dist": 1.05,
+      "triangles": 12
+    },
+    {
+      "name": "INT_DCLink_Cap_1",
+      "role": "dclink",
+      "explode_dir": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "explode_dist": 1.05,
+      "triangles": 92
+    },
+    {
+      "name": "INT_DCLink_Cap_2",
+      "role": "dclink",
+      "explode_dir": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "explode_dist": 1.05,
+      "triangles": 92
+    },
+    {
+      "name": "INT_DCLink_Cap_3",
+      "role": "dclink",
+      "explode_dir": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "explode_dist": 1.05,
+      "triangles": 92
+    },
+    {
+      "name": "INT_DCLink_Cap_4",
+      "role": "dclink",
+      "explode_dir": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "explode_dist": 1.05,
+      "triangles": 92
+    },
+    {
+      "name": "INT_DCLink_Cap_5",
+      "role": "dclink",
+      "explode_dir": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "explode_dist": 1.05,
+      "triangles": 92
+    },
+    {
+      "name": "INT_DCLink_Cap_6",
+      "role": "dclink",
+      "explode_dir": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "explode_dist": 1.05,
+      "triangles": 92
+    },
+    {
+      "name": "INT_DCLink_CapBank",
+      "role": "dclink",
+      "explode_dir": [
+        0.0,
+        0.4,
+        1.0
+      ],
+      "explode_dist": 0.9,
+      "triangles": 12
+    },
+    {
+      "name": "INT_Fan_1",
+      "role": "shell",
+      "explode_dir": [
+        -0.4,
+        0.4,
+        -1.0
+      ],
+      "explode_dist": 0.95,
+      "triangles": 92
+    },
+    {
+      "name": "INT_Fan_2",
+      "role": "shell",
+      "explode_dir": [
+        0.4,
+        0.4,
+        -1.0
+      ],
+      "explode_dist": 0.95,
+      "triangles": 92
+    },
+    {
+      "name": "INT_HeatSink",
+      "role": "dcdc",
+      "explode_dir": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "explode_dist": 0.95,
+      "triangles": 132
+    },
+    {
+      "name": "INT_SensorModule",
+      "role": "sensor",
+      "explode_dir": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "explode_dist": 1.1,
+      "triangles": 12
+    }
+  ]
+}

@@ -19,6 +19,7 @@ PAGES = {
 
 
 def render_sidebar():
+    st.session_state.ui_theme = "Light"
     cur_page = st.session_state.get("active_page", "Overview & Landing")
     if cur_page == "Overview & Landing":
         return "Overview & Landing"
@@ -30,26 +31,15 @@ def render_sidebar():
             st.session_state.active_page = "Overview & Landing"
             st.rerun()
 
-        # Persistent Experience Mode & Theme Controls (Tasks 5 & 8)
-        c_mode, c_theme = st.columns(2)
-        with c_mode:
-            mode = st.selectbox(
-                "Mode",
-                ["Beginner", "Engineering"],
-                index=0 if st.session_state.get("user_mode", "Beginner") == "Beginner" else 1,
-                key="user_mode_select",
-                help="Beginner Mode uses plain language; Engineering Mode exposes full parameters and audit tables.",
-            )
-            st.session_state.user_mode = mode
-        with c_theme:
-            theme = st.selectbox(
-                "Theme",
-                ["Light", "Dark"],
-                index=0 if st.session_state.get("ui_theme", "Light") == "Light" else 1,
-                key="ui_theme_select",
-                help="Warm Alabaster Light theme or Carbon Dark Engineering Laboratory.",
-            )
-            st.session_state.ui_theme = theme
+        # Persistent Experience Mode Control
+        mode = st.selectbox(
+            "Mode",
+            ["Beginner", "Engineering"],
+            index=0 if st.session_state.get("user_mode", "Beginner") == "Beginner" else 1,
+            key="user_mode_select",
+            help="Beginner Mode uses plain language; Engineering Mode exposes full parameters and audit tables.",
+        )
+        st.session_state.user_mode = mode
 
         st.markdown('<div class="sidebar-nav-label">Laboratory Navigation</div>', unsafe_allow_html=True)
 

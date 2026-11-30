@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASGS-RV | 3D Charger Inside View</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 16px;
+      background: #F6FBF7;
+      color: #0B2B1A;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    #casgs-viewer { max-width: 1360px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div id="casgs-viewer">Loading CASGS-RV 3D Charger System...</div>
+  <script src="./data.js"></script>
+  <script src="./viewer.bundle.js"></script>
+  <script>
+    function boot(bundle) {
+      const def = bundle.defaultScenario || Object.keys(bundle.scenarios)[0];
+      window.CASGSScene.init("casgs-viewer", bundle.scenarios[def], { scenarios: bundle.scenarios });
+    }
+    if (window.CASGS_DATA) {
+      boot(window.CASGS_DATA);
+    } else {
+      fetch("./data.json")
+        .then((r) => r.json())
+        .then(boot)
+        .catch(() => window.CASGSScene.init("casgs-viewer", {}));
+    }
+  </script>
+</body>
+</html>

@@ -1,28 +1,12 @@
 [theme]
 base = "light"
-primaryColor = "#C84B31"
-backgroundColor = "#F4F1EA"
+primaryColor = "#15803D"
+backgroundColor = "#F6FBF7"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#141413"
-borderColor = "#DDD6CA"
+textColor = "#0B2B1A"
+borderColor = "#D3EBDD"
 showWidgetBorder = true
 font = "sans serif"
-
-[theme.light]
-primaryColor = "#C84B31"
-backgroundColor = "#F4F1EA"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#141413"
-borderColor = "#DDD6CA"
-showWidgetBorder = true
-
-[theme.dark]
-primaryColor = "#E06D44"
-backgroundColor = "#000000"
-secondaryBackgroundColor = "#181818"
-textColor = "#F4F1EA"
-borderColor = "#272727"
-showWidgetBorder = true
 
 [server]
 headless = true

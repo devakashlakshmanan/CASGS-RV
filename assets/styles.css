@@ -6,36 +6,36 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap');
 
 :root {
-    --casgs-primary: var(--primary-color, #C84B31);
-    --casgs-secondary: #1E3A5F;
-    --casgs-bg: var(--background-color, #F4F1EA);
-    --casgs-surface: var(--secondary-background-color, #FFFFFF);
-    --casgs-surface-raised: #FAF8F4;
-    --casgs-border: #DDD6CA;
-    --casgs-border-subtle: #EAE4D9;
-    --casgs-text: var(--text-color, #141413);
-    --casgs-muted: #5C5852;
+    --casgs-primary: #15803D;
+    --casgs-secondary: #22C55E;
+    --casgs-bg: #F6FBF7;
+    --casgs-surface: #FFFFFF;
+    --casgs-surface-raised: #EAF7EF;
+    --casgs-border: #D3EBDD;
+    --casgs-border-subtle: #E3F2E9;
+    --casgs-text: #0B2B1A;
+    --casgs-muted: #4B6B58;
     
     /* Semantic Status Colors */
     --casgs-success: #15803D;
-    --casgs-success-bg: rgba(21, 128, 61, 0.09);
-    --casgs-success-border: rgba(21, 128, 61, 0.28);
+    --casgs-success-bg: #DCFCE7;
+    --casgs-success-border: #86EFAC;
     
-    --casgs-warning: #B45309;
-    --casgs-warning-bg: rgba(180, 83, 9, 0.09);
-    --casgs-warning-border: rgba(180, 83, 9, 0.28);
+    --casgs-warning: #D97706;
+    --casgs-warning-bg: #FEF3C7;
+    --casgs-warning-border: #FCD34D;
     
-    --casgs-danger: #B91C1C;
-    --casgs-danger-bg: rgba(185, 28, 28, 0.09);
-    --casgs-danger-border: rgba(185, 28, 28, 0.28);
+    --casgs-danger: #DC2626;
+    --casgs-danger-bg: #FEE2E2;
+    --casgs-danger-border: #FCA5A5;
     
-    --casgs-info: #1E3A5F;
-    --casgs-info-bg: rgba(30, 58, 95, 0.09);
-    --casgs-info-border: rgba(30, 58, 95, 0.28);
+    --casgs-info: #0891B2;
+    --casgs-info-bg: #CFFAFE;
+    --casgs-info-border: #67E8F9;
 
     /* Subtle Card Elevation */
-    --casgs-shadow-sm: 0 1px 3px 0 rgba(20, 20, 19, 0.05), 0 1px 2px -1px rgba(20, 20, 19, 0.04);
-    --casgs-shadow-md: 0 8px 20px -4px rgba(20, 20, 19, 0.08), 0 2px 6px -2px rgba(20, 20, 19, 0.04);
+    --casgs-shadow-sm: 0 1px 3px 0 rgba(11, 43, 26, 0.05), 0 1px 2px -1px rgba(11, 43, 26, 0.04);
+    --casgs-shadow-md: 0 8px 20px -4px rgba(11, 43, 26, 0.08), 0 2px 6px -2px rgba(11, 43, 26, 0.04);
 }
 
 /* Base Layout & Typography */
@@ -163,12 +163,12 @@
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] label:hover {
-    background: rgba(200, 75, 49, 0.07) !important;
+    background: #EAF7EF !important;
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-    background: rgba(200, 75, 49, 0.11) !important;
-    border: 1px solid rgba(200, 75, 49, 0.35) !important;
+    background: #DCFCE7 !important;
+    border: 1px solid #86EFAC !important;
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] label div[data-testid="stMarkdownContainer"] p {
@@ -226,8 +226,8 @@
 
 /* Status Badge in Sidebar */
 .sidebar-status-box {
-    background: rgba(200, 75, 49, 0.07);
-    border: 1px solid rgba(200, 75, 49, 0.25);
+    background: #EAF7EF;
+    border: 1px solid #D3EBDD;
     border-radius: 8px;
     padding: 10px 12px;
     margin: 10px 0;
@@ -1034,8 +1034,8 @@ button[kind="primary"] {
 .stButton > button[kind="secondary"],
 [data-testid="stBaseButton-secondary"] {
     background-color: #FFFFFF !important;
-    color: #141413 !important;
-    border: 1px solid #DDD6CA !important;
+    color: #0B2B1A !important;
+    border: 1px solid #D3EBDD !important;
     border-radius: 8px !important;
     font-family: "Geist", sans-serif !important;
     font-size: 14px !important;
@@ -1047,9 +1047,9 @@ button[kind="primary"] {
 
 .stButton > button[kind="secondary"]:hover,
 [data-testid="stBaseButton-secondary"]:hover {
-    background-color: #FAF8F4 !important;
-    border-color: #C84B31 !important;
-    color: #C84B31 !important;
+    background-color: #EAF7EF !important;
+    border-color: #15803D !important;
+    color: #15803D !important;
 }
 
 .stButton > button[kind="primary"]:active,
@@ -1176,7 +1176,7 @@ button[kind="primary"] {
 }
 
 .lp-hero-heading {
-    background: linear-gradient(90deg, #141413 0%, #78716C 100%);
+    background: linear-gradient(90deg, #0B2B1A 0%, #4B6B58 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

@@ -18,23 +18,22 @@ from casgs_rv.core.config import (
 )
 
 
-TEAL = "#0D9488"
-CYAN = "#0284C7"
-BLUE = "#2563EB"
-GRAY = "#64748B"
+TEAL = "#15803D"
+CYAN = "#0891B2"
+BLUE = "#22C55E"
+GRAY = "#4B6B58"
 RED = "#DC2626"
 AMBER = "#D97706"
-TEXT_MAIN = "#0F172A"
-BORDER_COLOR = "#E2E8F0"
+TEXT_MAIN = "#0B2B1A"
+BORDER_COLOR = "#D3EBDD"
 
 
 def style_chart(fig, height=400):
-    is_dark = st.session_state.get("ui_theme", "Light") == "Dark"
-    txt_col = "#F8FAFC" if is_dark else TEXT_MAIN
-    grid_col = "#263449" if is_dark else BORDER_COLOR
-    line_col = "#334155" if is_dark else "#CBD5E1"
-    tick_col = "#94A3B8" if is_dark else GRAY
-    hover_bg = "#111C2E" if is_dark else "#FFFFFF"
+    txt_col = TEXT_MAIN
+    grid_col = "#E3F2E9"
+    line_col = BORDER_COLOR
+    tick_col = GRAY
+    hover_bg = "#FFFFFF"
 
     fig.update_layout(
         height=height,
