@@ -1,12 +1,21 @@
 """Page 1: Home & Getting Started (Task 6 — Beginner Onboarding & System Overview)."""
 import streamlit as st
-from casgs_rv.core.config import C_NOMINAL, I_MAX, P_RATED, V_REF
+from casgs_rv.core.config import (
+    C_NOMINAL,
+    GATE2_CERTAINTY_THRESHOLD,
+    I_MAX,
+    P_RATED,
+    V_MAX,
+    V_MIN,
+    V_REF,
+    V_TRIP_MAX,
+    V_TRIP_MIN,
+)
 from casgs_rv.dashboard.components import (
     page_header,
     render_telemetry_grid,
     section_heading,
 )
-from casgs_rv.dashboard.utils import load_csv
 
 
 def render_home_page():
@@ -94,10 +103,12 @@ def render_home_page():
         """)
 
     if mode == "Engineering":
-        metrics_df = load_csv("final_report/final_key_metrics.csv")
-        if not metrics_df.empty:
-            section_heading("Recorded 216-Run Campaign Highlights (Engineering Reference)")
-            st.dataframe(metrics_df, use_container_width=True, hide_index=True)
+        section_heading("Active Control Envelope (Live Configuration)")
+        render_telemetry_grid([
+            {"label": "Soft Band", "value": f"{V_MIN:g}–{V_MAX:g}", "unit": "V", "caption": "Regulation envelope"},
+            {"label": "Hard Trip Band", "value": f"{V_TRIP_MIN:g}–{V_TRIP_MAX:g}", "unit": "V", "caption": "Protective shutdown"},
+            {"label": "Gate 2 Floor", "value": f"{GATE2_CERTAINTY_THRESHOLD:.2f}", "unit": "", "caption": "Minimum certainty"},
+        ])
 
     st.info(
         "ℹ️ **Scope Disclosure:** CASGS-RV is an offline Python Software-in-the-Loop (SIL) proof of concept. "
