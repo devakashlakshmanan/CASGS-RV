@@ -1,7 +1,7 @@
 # CASGS-RV — Certainty-Aware Replay-Verified Safe Gain Tuning
 
 **AI-Driven Closed-Loop Control Optimization for EV Charger DC-Link Voltage Regulation**  
-**Target:** TECHgium 10th Edition | **Stage:** Offline Software-in-the-Loop (SIL) Proof of Concept
+
 
 ---
 
